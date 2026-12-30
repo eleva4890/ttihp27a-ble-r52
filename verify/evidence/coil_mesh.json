@@ -1,0 +1,15 @@
+{
+ "schema": "ttihp27a-ble/coil-mesh/v1",
+ "coil_sha256": "0e59395d608b0772385da5e1e09c266f5114733c12fd7099f1d4608549965a97",
+ "tool": "openEMS, the same input and settings, 2.475 GHz",
+ "reference": {
+  "cell_nm": 600,
+  "l_ph": 1846.5,
+  "q_milli": 4609
+ },
+ "finer": {
+  "cell_nm": 450,
+  "l_ph": 1847.5,
+  "q_milli": 4620
+ }
+}

@@ -1,0 +1,16 @@
+* W_txio_sch bad fixture: Fixed 5 fF coupling (zero DAC dynamic range <30 dB, >40 dB excess attenuation)
+* and tiny 0.3/0.5 um NMOS-only ua[0..1] switches (Ron > 5 kOhm > 500 Ohm limit, no T-shunt off-isolation).
+.subckt txio_stage rf_p rf_n ua0 ua1 ua2 mod_ovr ibias_ext dac4 dac3 dac2 dac1 dac0 sw0_en sw1_en vdd vss
+XCDEC vss vdd vss vss sg13_lv_nmos w=10u l=10u ng=1 m=10
+XRleak ibias_ext vss vss rhigh w=0.5u l=169u m=1
+XCtap rf_p ua2 cap_cmomf w=2.0u l=2.0u mmin=1 mmax=4 m=1
+XCbal rf_n vss cap_cmomf w=2.0u l=2.0u mmin=1 mmax=4 m=1
+XDUM0 dac0_n dac0 vss vss sg13_lv_nmos w=0.5u l=0.13u ng=1 m=1
+XDUM1 dac1_n dac1 vss vss sg13_lv_nmos w=0.5u l=0.13u ng=1 m=1
+XDUM2 dac2_n dac2 vss vss sg13_lv_nmos w=0.5u l=0.13u ng=1 m=1
+XDUM3 dac3_n dac3 vss vss sg13_lv_nmos w=0.5u l=0.13u ng=1 m=1
+XDUM4 dac4_n dac4 vss vss sg13_lv_nmos w=0.5u l=0.13u ng=1 m=1
+XUA0 mod_ovr sw0_en ua0 vss sg13_lv_nmos w=0.3u l=0.5u ng=1 m=1
+XUA1 ibias_ext sw1_en ua1 vss sg13_lv_nmos w=0.3u l=0.5u ng=1 m=1
+XCfeed0 rf_p ua0 cap_cmomf w=5.0u l=5.0u mmin=1 mmax=4 m=2
+.ends txio_stage

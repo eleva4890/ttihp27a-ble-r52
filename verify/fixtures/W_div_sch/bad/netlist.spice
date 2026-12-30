@@ -1,0 +1,58 @@
+* W_div_sch bad fixture: good netlist with load resistors of half the length (2.6 instead of 5.2 um): the latches lose their loop gain
+.subckt div8_chain ckp ckn fdiv8 rst_n ibias vdd vss
+XCDEC vss vdd vss vss sg13_lv_nmos w=10u l=10u ng=1 m=10
+XBI ibias ibias vss vss sg13_lv_nmos w=2u l=0.5u ng=1 m=1
+
+* Master CML latch
+XCK1m stm ckp tlm vss sg13_lv_nmos w=2u l=0.13u ng=1 as=0.43p ad=0.38p ps=2.763u pd=2.38u m=6
+XCK2m shm ckn tlm vss sg13_lv_nmos w=2u l=0.13u ng=1 as=0.38p ad=0.43p ps=2.38u pd=2.763u m=6
+XD1m mb sb stm vss sg13_lv_nmos w=2u l=0.13u ng=1 as=0.4175p ad=0.455p ps=2.667u pd=2.955u m=4
+XD2m m s stm vss sg13_lv_nmos w=2u l=0.13u ng=1 as=0.4175p ad=0.38p ps=2.667u pd=2.38u m=4
+XH1m mb m shm vss sg13_lv_nmos w=2u l=0.13u ng=1 as=0.4175p ad=0.455p ps=2.667u pd=2.955u m=4
+XH2m m mb shm vss sg13_lv_nmos w=2u l=0.13u ng=1 as=0.4175p ad=0.38p ps=2.667u pd=2.38u m=4
+XRL1m vdd m vss rppd w=1.0u l=2.6u m=1
+XRL2m vdd mb vss rppd w=1.0u l=2.6u m=1
+CL1m m vss 8f
+CL2m mb vss 8f
+XTm tlm ibias vss vss sg13_lv_nmos w=2u l=0.5u ng=1 as=0.4175p ad=0.4175p ps=2.667u pd=2.667u m=8
+
+* Slave CML latch
+XCK1s sts ckn tls vss sg13_lv_nmos w=2u l=0.13u ng=1 as=0.43p ad=0.38p ps=2.763u pd=2.38u m=6
+XCK2s shs ckp tls vss sg13_lv_nmos w=2u l=0.13u ng=1 as=0.38p ad=0.43p ps=2.38u pd=2.763u m=6
+XD1s sb m sts vss sg13_lv_nmos w=2u l=0.13u ng=1 as=0.4175p ad=0.455p ps=2.667u pd=2.955u m=4
+XD2s s mb sts vss sg13_lv_nmos w=2u l=0.13u ng=1 as=0.4175p ad=0.38p ps=2.667u pd=2.38u m=4
+XH1s sb s shs vss sg13_lv_nmos w=2u l=0.13u ng=1 as=0.4175p ad=0.455p ps=2.667u pd=2.955u m=4
+XH2s s sb shs vss sg13_lv_nmos w=2u l=0.13u ng=1 as=0.4175p ad=0.38p ps=2.667u pd=2.38u m=4
+XRL1s vdd s vss rppd w=1.0u l=2.6u m=1
+XRL2s vdd sb vss rppd w=1.0u l=2.6u m=1
+CL1s s vss 8f
+CL2s sb vss 8f
+XTs tls ibias vss vss sg13_lv_nmos w=2u l=0.5u ng=1 as=0.4175p ad=0.4175p ps=2.667u pd=2.667u m=8
+
+* Balanced AC-coupled self-biased CMOS converter (adopted sizing: wn=4u, wp=8u)
+XCcp s gp cap_cmomf w=5u l=6.216u mmin=1 mmax=4 m=1
+XRfp gp yp vss rhigh w=0.5u l=7.355u m=1
+XINp yp gp vss vss sg13_lv_nmos w=4u l=0.13u ng=1 as=1.06p ad=1.06p ps=7.06u pd=7.06u m=1
+XIPp yp gp vdd vdd sg13_lv_pmos w=8u l=0.13u ng=1 as=1.82p ad=2.12p ps=10.91u pd=13.06u m=1
+Cwp yp vss 5f
+XBp ck_cmos yp vdd vss sg13cmos5l_inv_2
+Cvp ck_cmos vss 5f
+
+XCcn sb gn cap_cmomf w=5u l=6.216u mmin=1 mmax=4 m=1
+XRfn gn yn vss rhigh w=0.5u l=7.355u m=1
+XINn yn gn vss vss sg13_lv_nmos w=4u l=0.13u ng=1 as=1.06p ad=1.06p ps=7.06u pd=7.06u m=1
+XIPn yn gn vdd vdd sg13_lv_pmos w=8u l=0.13u ng=1 as=1.82p ad=1.52p ps=10.91u pd=8.76u m=1
+Cwn yn vss 5f
+XBn ck_dummy yn vdd vss sg13cmos5l_inv_2
+Cvn ck_dummy vss 5f
+
+* Two CMOS divide-by-2 flip-flop stages (/4 -> total /8)
+XF1 q1 ck_cmos d1 rst_n vdd vss sg13cmos5l_dfrbpq_1
+XV1 d1 q1 vdd vss sg13cmos5l_inv_1
+Cq1 q1 vss 5f
+Cd1 d1 vss 5f
+
+XF2 fdiv8 q1 d2 rst_n vdd vss sg13cmos5l_dfrbpq_1
+XV2 d2 fdiv8 vdd vss sg13cmos5l_inv_1
+Cd2 d2 vss 5f
+.ends div8_chain

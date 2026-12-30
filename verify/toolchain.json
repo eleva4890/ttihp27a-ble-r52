@@ -1,0 +1,23 @@
+{
+  "comment": "The only place that names the PDK, its revision, its location and the tool versions. Oracles read it; they do not search for or hard-code a PDK. PRISM_PDK_ROOT overrides pdk.root. PRISM puts the tools on PATH and the Python packages (numpy, klayout) on PYTHONPATH; path_prefix and pdk_python are only for runs without PRISM.",
+  "pdk": {
+    "id": "ihp-sg13cmos5l",
+    "revision": "e73adb4045731ddec21634146d536380057f6a26",
+    "root": "/opt/prism-pdk/ihp-sg13cmos5l/e73adb4/ihp-sg13cmos5l"
+  },
+  "path_prefix": [],
+  "pdk_python": "",
+  "tools": {
+    "ngspice": "42",
+    "magic": "8.3.684",
+    "klayout": "0.30.5",
+    "yosys": "0.33",
+    "iverilog": "12.0"
+  },
+  "not_available": [
+    "OpenSTA",
+    "OpenROAD",
+    "Netgen",
+    "LibreLane"
+  ]
+}

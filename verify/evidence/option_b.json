@@ -1,0 +1,888 @@
+{
+ "source": "studies/oscillator_r53/feasibility.py, 2026-12-30: same functions as verify/run_work.py; coil trace 9 um, devices fitted to IHP's silicon data, tuning with the wiring at the contract limits, start-up with the wiring of the finished tile; settling time: worst of all conditions",
+ "tuning": [
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_tt",
+    0.0,
+    1.08
+   ],
+   "margin_MHz": 130.54,
+   "osc": true,
+   "idd_mA": 5.2729
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_tt",
+    0.0,
+    1.32
+   ],
+   "margin_MHz": 87.286,
+   "osc": true,
+   "idd_mA": 6.1085
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_tt",
+    85.0,
+    1.08
+   ],
+   "margin_MHz": 122.763,
+   "osc": true,
+   "idd_mA": 5.5989
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_tt",
+    85.0,
+    1.32
+   ],
+   "margin_MHz": 92.861,
+   "osc": true,
+   "idd_mA": 6.3846
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_ss",
+    0.0,
+    1.08
+   ],
+   "margin_MHz": 203.447,
+   "osc": true,
+   "idd_mA": 4.8555
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_ss",
+    0.0,
+    1.32
+   ],
+   "margin_MHz": 151.843,
+   "osc": true,
+   "idd_mA": 5.8164
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_ss",
+    85.0,
+    1.08
+   ],
+   "margin_MHz": 188.778,
+   "osc": true,
+   "idd_mA": 5.2081
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_ss",
+    85.0,
+    1.32
+   ],
+   "margin_MHz": 155.534,
+   "osc": true,
+   "idd_mA": 6.1243
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_ff",
+    0.0,
+    1.08
+   ],
+   "margin_MHz": 55.894,
+   "osc": true,
+   "idd_mA": 5.6071
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_ff",
+    0.0,
+    1.32
+   ],
+   "margin_MHz": 19.978,
+   "osc": true,
+   "idd_mA": 6.3556
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_ff",
+    85.0,
+    1.08
+   ],
+   "margin_MHz": 51.635,
+   "osc": true,
+   "idd_mA": 5.9083
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_ff",
+    85.0,
+    1.32
+   ],
+   "margin_MHz": 24.869,
+   "osc": true,
+   "idd_mA": 6.6099
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_sf",
+    0.0,
+    1.08
+   ],
+   "margin_MHz": 126.048,
+   "osc": true,
+   "idd_mA": 5.2181
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_sf",
+    0.0,
+    1.32
+   ],
+   "margin_MHz": 78.222,
+   "osc": true,
+   "idd_mA": 6.081
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_sf",
+    85.0,
+    1.08
+   ],
+   "margin_MHz": 117.67,
+   "osc": true,
+   "idd_mA": 5.557
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_sf",
+    85.0,
+    1.32
+   ],
+   "margin_MHz": 84.184,
+   "osc": true,
+   "idd_mA": 6.3714
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_fs",
+    0.0,
+    1.08
+   ],
+   "margin_MHz": 135.502,
+   "osc": true,
+   "idd_mA": 5.3064
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_fs",
+    0.0,
+    1.32
+   ],
+   "margin_MHz": 96.427,
+   "osc": true,
+   "idd_mA": 6.1182
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_fs",
+    85.0,
+    1.08
+   ],
+   "margin_MHz": 127.103,
+   "osc": true,
+   "idd_mA": 5.6234
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_fs",
+    85.0,
+    1.32
+   ],
+   "margin_MHz": 100.743,
+   "osc": true,
+   "idd_mA": 6.3872
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_tt",
+    27.0,
+    1.2
+   ],
+   "margin_MHz": 113.977,
+   "osc": true,
+   "idd_mA": 5.8031
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_ss",
+    27.0,
+    1.2
+   ],
+   "margin_MHz": 180.368,
+   "osc": true,
+   "idd_mA": 5.4896
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_ff",
+    27.0,
+    1.2
+   ],
+   "margin_MHz": 44.156,
+   "osc": true,
+   "idd_mA": 6.0731
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_sf",
+    27.0,
+    1.2
+   ],
+   "margin_MHz": 106.957,
+   "osc": true,
+   "idd_mA": 5.7777
+  },
+  {
+   "case": [
+    "fp_ring",
+    "top",
+    "mos_fs",
+    27.0,
+    1.2
+   ],
+   "margin_MHz": 120.878,
+   "osc": true,
+   "idd_mA": 5.8215
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_tt",
+    0.0,
+    1.08
+   ],
+   "margin_MHz": 33.429,
+   "osc": true,
+   "idd_mA": 5.0362
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_tt",
+    0.0,
+    1.32
+   ],
+   "margin_MHz": 36.338,
+   "osc": true,
+   "idd_mA": 5.8755
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_tt",
+    85.0,
+    1.08
+   ],
+   "margin_MHz": 156.993,
+   "osc": true,
+   "idd_mA": 5.2998
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_tt",
+    85.0,
+    1.32
+   ],
+   "margin_MHz": 148.119,
+   "osc": true,
+   "idd_mA": 6.1211
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_ss",
+    0.0,
+    1.08
+   ],
+   "margin_MHz": 16.305,
+   "osc": true,
+   "idd_mA": 4.5071
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_ss",
+    0.0,
+    1.32
+   ],
+   "margin_MHz": 10.308,
+   "osc": true,
+   "idd_mA": 5.5763
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_ss",
+    85.0,
+    1.08
+   ],
+   "margin_MHz": 151.217,
+   "osc": true,
+   "idd_mA": 4.5577
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_ss",
+    85.0,
+    1.32
+   ],
+   "margin_MHz": 124.602,
+   "osc": true,
+   "idd_mA": 5.8319
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_ff",
+    0.0,
+    1.08
+   ],
+   "margin_MHz": 61.74,
+   "osc": true,
+   "idd_mA": 5.3765
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_ff",
+    0.0,
+    1.32
+   ],
+   "margin_MHz": 71.291,
+   "osc": true,
+   "idd_mA": 6.1152
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_ff",
+    85.0,
+    1.08
+   ],
+   "margin_MHz": 180.304,
+   "osc": true,
+   "idd_mA": 5.6495
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_ff",
+    85.0,
+    1.32
+   ],
+   "margin_MHz": 178.178,
+   "osc": true,
+   "idd_mA": 6.3564
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_sf",
+    0.0,
+    1.08
+   ],
+   "margin_MHz": 36.026,
+   "osc": true,
+   "idd_mA": 4.9851
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_sf",
+    0.0,
+    1.32
+   ],
+   "margin_MHz": 39.584,
+   "osc": true,
+   "idd_mA": 5.8478
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_sf",
+    85.0,
+    1.08
+   ],
+   "margin_MHz": 160.176,
+   "osc": true,
+   "idd_mA": 5.2559
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_sf",
+    85.0,
+    1.32
+   ],
+   "margin_MHz": 152.045,
+   "osc": true,
+   "idd_mA": 6.1076
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_fs",
+    0.0,
+    1.08
+   ],
+   "margin_MHz": 31.585,
+   "osc": true,
+   "idd_mA": 5.0716
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_fs",
+    0.0,
+    1.32
+   ],
+   "margin_MHz": 34.139,
+   "osc": true,
+   "idd_mA": 5.8825
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_fs",
+    85.0,
+    1.08
+   ],
+   "margin_MHz": 154.258,
+   "osc": true,
+   "idd_mA": 5.3143
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_fs",
+    85.0,
+    1.32
+   ],
+   "margin_MHz": 144.773,
+   "osc": true,
+   "idd_mA": 6.1186
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_tt",
+    27.0,
+    1.2
+   ],
+   "margin_MHz": 63.568,
+   "osc": true,
+   "idd_mA": 5.5546
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_ss",
+    27.0,
+    1.2
+   ],
+   "margin_MHz": 41.677,
+   "osc": true,
+   "idd_mA": 5.2116
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_ff",
+    27.0,
+    1.2
+   ],
+   "margin_MHz": 92.856,
+   "osc": true,
+   "idd_mA": 5.8286
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_sf",
+    27.0,
+    1.2
+   ],
+   "margin_MHz": 66.632,
+   "osc": true,
+   "idd_mA": 5.5317
+  },
+  {
+   "case": [
+    "fp_lo",
+    "bot_field",
+    "mos_fs",
+    27.0,
+    1.2
+   ],
+   "margin_MHz": 61.232,
+   "osc": true,
+   "idd_mA": 5.5732
+  }
+ ],
+ "startup": [
+  {
+   "case": [
+    "fp_lqmin",
+    "mos_ss",
+    -40.0,
+    1.08
+   ],
+   "margin": 1.348
+  },
+  {
+   "case": [
+    "fp_lqmin",
+    "mos_ss",
+    0.0,
+    1.08
+   ],
+   "margin": 1.405
+  },
+  {
+   "case": [
+    "fp_lqmin",
+    "mos_ss",
+    85.0,
+    1.08
+   ],
+   "margin": 1.434
+  }
+ ],
+ "hold": [
+  {
+   "case": [
+    "mos_ff",
+    85.0,
+    1.08
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 31534
+   }
+  },
+  {
+   "case": [
+    "mos_ff",
+    85.0,
+    1.32
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 31655
+   }
+  },
+  {
+   "case": [
+    "mos_ff",
+    -40.0,
+    1.08
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 32121
+   }
+  },
+  {
+   "case": [
+    "mos_ff",
+    -40.0,
+    1.32
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 32356
+   }
+  },
+  {
+   "case": [
+    "mos_fs",
+    85.0,
+    1.08
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 27463
+   }
+  },
+  {
+   "case": [
+    "mos_fs",
+    85.0,
+    1.32
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 27381
+   }
+  },
+  {
+   "case": [
+    "mos_fs",
+    -40.0,
+    1.08
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 28056
+   }
+  },
+  {
+   "case": [
+    "mos_fs",
+    -40.0,
+    1.32
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 27987
+   }
+  },
+  {
+   "case": [
+    "mos_sf",
+    85.0,
+    1.08
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 27511
+   }
+  },
+  {
+   "case": [
+    "mos_sf",
+    85.0,
+    1.32
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 27459
+   }
+  },
+  {
+   "case": [
+    "mos_sf",
+    -40.0,
+    1.08
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 28757
+   }
+  },
+  {
+   "case": [
+    "mos_sf",
+    -40.0,
+    1.32
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 28442
+   }
+  },
+  {
+   "case": [
+    "mos_ss",
+    85.0,
+    1.08
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 26929
+   }
+  },
+  {
+   "case": [
+    "mos_ss",
+    85.0,
+    1.32
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 26992
+   }
+  },
+  {
+   "case": [
+    "mos_ss",
+    -40.0,
+    1.08
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 25473
+   }
+  },
+  {
+   "case": [
+    "mos_ss",
+    -40.0,
+    1.32
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 25283
+   }
+  },
+  {
+   "case": [
+    "mos_tt",
+    27.0,
+    1.2
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 23553
+   }
+  },
+  {
+   "case": [
+    "mos_tt",
+    85.0,
+    1.08
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 27464
+   }
+  },
+  {
+   "case": [
+    "mos_tt",
+    85.0,
+    1.32
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 27477
+   }
+  },
+  {
+   "case": [
+    "mos_tt",
+    -40.0,
+    1.08
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 28303
+   }
+  },
+  {
+   "case": [
+    "mos_tt",
+    -40.0,
+    1.32
+   ],
+   "settled": true,
+   "worst_of_all_cases": {
+    "settle_us": 73.072,
+    "drift_hz": 28172
+   }
+  }
+ ]
+}

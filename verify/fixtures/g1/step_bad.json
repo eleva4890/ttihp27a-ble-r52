@@ -1,0 +1,1 @@
+{"kind": "tones", "tones": [{"amp_mv": 500, "dt_ps": 4, "f_hz": 2479400000, "t_end_ns": 60}, {"amp_mv": 500, "dt_ps": 4, "f_hz": 2480779400, "t_end_ns": 60}], "use": "step"}

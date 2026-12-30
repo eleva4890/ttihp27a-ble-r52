@@ -1,0 +1,65 @@
+* I4-04 | SG13CMOS5L. Tap amplitude control only. Code 0 disables the tap.
+* Drive dac[4:0] with tap_en ? tap_code : 0. Keep pa_dac independent.
+* ua2 requires an external DC feed for conducted measurements. No pull-up on die.
+.subckt txio_stage rf_p rf_n ua0 ua1 ua2 mod_ovr ibias_ext dac4 dac3 dac2 dac1 dac0 sw0_en sw1_en vdd vss
+* Five-input NOR. At code zero the measurement bias is disabled.
+XZN0 off dac0 vss vss sg13_lv_nmos w=1u l=0.13u ng=1 m=1
+XZP0 z0 dac0 vdd vdd sg13_lv_pmos w=3u l=0.13u ng=1 m=1
+XZN1 off dac1 vss vss sg13_lv_nmos w=1u l=0.13u ng=1 m=1
+XZP1 z1 dac1 z0 vdd sg13_lv_pmos w=3u l=0.13u ng=1 m=1
+XZN2 off dac2 vss vss sg13_lv_nmos w=1u l=0.13u ng=1 m=1
+XZP2 z2 dac2 z1 vdd sg13_lv_pmos w=3u l=0.13u ng=1 m=1
+XZN3 off dac3 vss vss sg13_lv_nmos w=1u l=0.13u ng=1 m=1
+XZP3 z3 dac3 z2 vdd sg13_lv_pmos w=3u l=0.13u ng=1 m=1
+XZN4 off dac4 vss vss sg13_lv_nmos w=1u l=0.13u ng=1 m=1
+XZP4 off dac4 z3 vdd sg13_lv_pmos w=3u l=0.13u ng=1 m=1
+XENn en off vss vss sg13_lv_nmos w=3u l=0.13u ng=1 m=1
+XENp en off vdd vdd sg13_lv_pmos w=6u l=0.13u ng=1 as=1.59p ad=1.59p ps=10.06u pd=10.06u m=1
+* Differential AC pick-off. Signal pair and mirror run only during measurement.
+XCp rf_p gp cap_cmomf w=3.0u l=5.180u mmin=1 mmax=4 subblock=0 m=1
+XRGp gp vb vss rhigh w=0.5u l=7.355u m=1
+XCn rf_n gn cap_cmomf w=3.0u l=5.180u mmin=1 mmax=4 subblock=0 m=1
+XRGn gn vb vss rhigh w=0.5u l=7.355u m=1
+XRU en vb vss rppd w=0.5u l=9.0u m=1
+XRL vb vss vss rppd w=0.5u l=19.5u m=1
+XDP ref gp tail vss sg13_lv_nmos w=3u l=0.13u ng=1 m=1
+XDN amp gn tail vss sg13_lv_nmos w=3u l=0.13u ng=1 m=1
+* Disconnect the PMOS load supply and clamp BOTH drains in standby.
+XHEAD hload off vdd vdd sg13_lv_pmos w=8u l=0.13u ng=1 as=1.67p ad=1.67p ps=9.835u pd=9.835u m=4
+XLP ref ref hload vdd sg13_lv_pmos w=4u l=0.13u ng=1 m=1
+XLN amp ref hload vdd sg13_lv_pmos w=4u l=0.13u ng=1 m=1
+XT tail vb vss vss sg13_lv_nmos w=4u l=0.25u ng=1 m=1
+XRST amp off vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=1
+XRSTR ref off vss vss sg13_lv_nmos w=2u l=0.13u ng=1 m=1
+XBUFn drive amp vss vss sg13_lv_nmos w=4u l=0.13u ng=1 m=1
+XBUFp drive amp vdd vdd sg13_lv_pmos w=4u l=0.13u ng=1 m=1
+* Binary-weighted NMOS sink. The source switches set conducted amplitude only.
+XD0 od dac0 leg0 vss sg13_lv_nmos w=0.6u l=0.13u ng=1 m=1
+XS0 leg0 drive vss vss sg13_lv_nmos w=0.45u l=0.13u ng=1 m=1
+XD1 od dac1 leg1 vss sg13_lv_nmos w=0.6u l=0.13u ng=1 as=0.159p ad=0.159p ps=1.43u pd=1.43u m=2
+XS1 leg1 drive vss vss sg13_lv_nmos w=0.45u l=0.13u ng=1 as=0.1192p ad=0.1192p ps=1.205u pd=1.205u m=2
+XD2 od dac2 leg2 vss sg13_lv_nmos w=0.6u l=0.13u ng=1 as=0.1365p ad=0.1365p ps=1.205u pd=1.205u m=4
+XS2 leg2 drive vss vss sg13_lv_nmos w=0.45u l=0.13u ng=1 as=0.1024p ad=0.1024p ps=1.017u pd=1.017u m=4
+XD3 od dac3 leg3 vss sg13_lv_nmos w=0.6u l=0.13u ng=1 as=0.1253p ad=0.1253p ps=1.093u pd=1.093u m=8
+XS3 leg3 drive vss vss sg13_lv_nmos w=0.45u l=0.13u ng=1 as=0.09394p ad=0.09394p ps=0.9237u pd=0.9237u m=8
+XD4 od dac4 leg4 vss sg13_lv_nmos w=0.6u l=0.13u ng=1 as=0.1196p ad=0.1196p ps=1.036u pd=1.036u m=16
+XS4 leg4 drive vss vss sg13_lv_nmos w=0.45u l=0.13u ng=1 as=0.08972p ad=0.08972p ps=0.8769u pd=0.8769u m=16
+XRO ua2 od vss rppd w=2u l=2.4u m=1
+* T switches: fixed n-wells at VDD. Ground only the internal midpoint when off.
+* ua0: complementary. ua1: PMOS series path for high-side bias injection only.
+* Wire ibias_ext to the tracking reference upstream of the hold switch, never to vtail.
+XU0INVn sw0_b sw0_en vss vss sg13_lv_nmos w=3u l=0.13u ng=1 as=0.795p ad=0.795p ps=5.03u pd=5.03u m=2
+XU0INVp sw0_b sw0_en vdd vdd sg13_lv_pmos w=6u l=0.13u ng=1 as=1.365p ad=1.365p ps=8.41u pd=8.41u m=2
+XU0N1 mod_ovr sw0_en ua0_m vss sg13_lv_nmos w=8u l=0.45u ng=1 as=1.82p ad=1.82p ps=10.91u pd=10.91u m=2
+XU0P1 mod_ovr sw0_b ua0_m vdd sg13_lv_pmos w=12u l=0.25u ng=1 as=2.43p ad=2.43p ps=14.21u pd=14.21u m=4
+XU0N2 ua0_m sw0_en ua0 vss sg13_lv_nmos w=8u l=0.45u ng=1 as=1.82p ad=1.82p ps=10.91u pd=10.91u m=2
+XU0P2 ua0_m sw0_b ua0 vdd sg13_lv_pmos w=12u l=0.25u ng=1 as=2.43p ad=2.43p ps=14.21u pd=14.21u m=4
+XU0SH ua0_m sw0_b vss vss sg13_lv_nmos w=10u l=0.13u ng=1 as=2.087p ad=2.087p ps=12.36u pd=12.36u m=3
+* mod_ovr drives override units of the DCO: ground it while the switch is off
+XU0PD mod_ovr sw0_b vss vss sg13_lv_nmos w=1.5u l=0.13u ng=1 m=1
+XU1INVn sw1_b sw1_en vss vss sg13_lv_nmos w=3u l=0.13u ng=1 as=0.795p ad=0.795p ps=5.03u pd=5.03u m=2
+XU1INVp sw1_b sw1_en vdd vdd sg13_lv_pmos w=6u l=0.13u ng=1 as=1.365p ad=1.365p ps=8.41u pd=8.41u m=2
+XU1P1 ibias_ext sw1_b ua1_m vdd sg13_lv_pmos w=12u l=0.25u ng=1 as=2.43p ad=2.43p ps=14.21u pd=14.21u m=4
+XU1P2 ua1_m sw1_b ua1 vdd sg13_lv_pmos w=12u l=0.25u ng=1 as=2.43p ad=2.43p ps=14.21u pd=14.21u m=4
+XU1SH ua1_m sw1_b vss vss sg13_lv_nmos w=10u l=0.13u ng=1 as=2.087p ad=2.087p ps=12.36u pd=12.36u m=3
+.ends txio_stage

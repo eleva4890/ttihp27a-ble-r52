@@ -1,0 +1,136 @@
+* expected-fail: startup and everything after it
+* W_rf_sch bad sample 'bad': good netlist, NMOS pair 20 instead of 37 units per side
+* W_rf_sch: 2.48 GHz complementary LC-DCO core with the control lines of ble_core (iteration 5, coordinator)
+* Fine and modulation units: source/drain high = less capacitance = higher frequency.  RTL: fine up = frequency down, so the digital core drives ft/f inverted.
+* Iteration 4: the lv tail cascode moved out; the common source node cs is a pin. The tail (self-cascode, hv) sits in W_bias_sch.
+* W_rf_sch I4-04 candidate: Rev 2.1 Option B 2.48 GHz complementary LC-DCO RF core
+.subckt rf_core p n vdd vss cs ckp ckn mod_ovr c5 c4 c3 c2 c1 c0 ft14 ft13 ft12 ft11 ft10 ft9 ft8 ft7 ft6 ft5 ft4 ft3 ft2 ft1 ft0 f4 f3 f2 f1 f0 mt21 mt20 mt19 mt18 mt17 mt16 mt15 mt14 mt13 mt12 mt11 mt10 mt9 mt8 mt7 mt6 mt5 mt4 mt3 mt2 mt1 mt0
+XCDEC vss vdd vss vss sg13_lv_nmos w=10u l=10u ng=1 m=130
+XMN1 p n cs vss sg13_lv_nmos w=10u l=0.13u ng=1 as=1.941p ad=1.941p ps=10.66u pd=10.66u m=20
+XMN2 n p cs vss sg13_lv_nmos w=10u l=0.13u ng=1 as=1.941p ad=1.941p ps=10.66u pd=10.66u m=20
+XMP1 p n vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1 as=0.9614p ad=0.9614p ps=5.46u pd=5.46u m=132
+XMP2 n p vdd vdd sg13_lv_pmos w=5u l=0.13u ng=1 as=0.9614p ad=0.9614p ps=5.46u pd=5.46u m=132
+XCCS cs vdd cs vss sg13_lv_nmos w=3.6u l=0.5u ng=1 as=0.737p ad=0.737p ps=4.29u pd=4.29u m=39
+XCb0a p bx0 cap_cmomf w=6.435u l=5.025u mmin=1 mmax=4 subblock=1 m=1
+XCb0b n by0 cap_cmomf w=6.435u l=5.025u mmin=1 mmax=4 subblock=1 m=1
+XSW0 bx0 c0 by0 vss sg13_lv_nmos w=3.2u l=0.13u ng=1 as=1.088p ad=1.088p ps=7.08u pd=7.08u m=1
+XRbx0 bx0 vss vss rhigh w=0.5u l=3u m=1
+XRby0 by0 vss vss rhigh w=0.5u l=3u m=1
+XCb1a p bx1 cap_cmomf w=6.435u l=5.025u mmin=1 mmax=4 subblock=1 m=2
+XCb1b n by1 cap_cmomf w=6.435u l=5.025u mmin=1 mmax=4 subblock=1 m=2
+XSW1 bx1 c1 by1 vss sg13_lv_nmos w=3.2u l=0.13u ng=1 as=0.768p ad=0.768p ps=4.747u pd=4.747u m=3
+XRbx1 bx1 vss vss rhigh w=0.5u l=3u m=1
+XRby1 by1 vss vss rhigh w=0.5u l=3u m=1
+XCb2a p bx2 cap_cmomf w=6.435u l=5.025u mmin=1 mmax=4 subblock=1 m=4
+XCb2b n by2 cap_cmomf w=6.435u l=5.025u mmin=1 mmax=4 subblock=1 m=4
+XSW2 bx2 c2 by2 vss sg13_lv_nmos w=3.2u l=0.13u ng=1 as=0.728p ad=0.728p ps=4.455u pd=4.455u m=4
+XRbx2 bx2 vss vss rhigh w=0.5u l=9u m=1
+XRby2 by2 vss vss rhigh w=0.5u l=9u m=1
+XCb3a p bx3 cap_cmomf w=6.435u l=5.025u mmin=1 mmax=4 subblock=1 m=8
+XCb3b n by3 cap_cmomf w=6.435u l=5.025u mmin=1 mmax=4 subblock=1 m=8
+XSW3 bx3 c3 by3 vss sg13_lv_nmos w=3.2u l=0.13u ng=1 as=0.668p ad=0.668p ps=4.018u pd=4.018u m=8
+XRbx3 bx3 vss vss rhigh w=0.5u l=9u m=1
+XRby3 by3 vss vss rhigh w=0.5u l=9u m=1
+XCb4a p bx4 cap_cmomf w=6.435u l=5.025u mmin=1 mmax=4 subblock=1 m=16
+XCb4b n by4 cap_cmomf w=6.435u l=5.025u mmin=1 mmax=4 subblock=1 m=16
+XSW4 bx4 c4 by4 vss sg13_lv_nmos w=3.2u l=0.13u ng=1 as=0.668p ad=0.668p ps=4.018u pd=4.018u m=16
+XRbx4 bx4 vss vss rhigh w=0.5u l=3u m=1
+XRby4 by4 vss vss rhigh w=0.5u l=3u m=1
+XCb5a p bx5 cap_cmomf w=6.435u l=5.025u mmin=1 mmax=4 subblock=1 m=32
+XCb5b n by5 cap_cmomf w=6.435u l=5.025u mmin=1 mmax=4 subblock=1 m=32
+XSW5 bx5 c5 by5 vss sg13_lv_nmos w=3.2u l=0.13u ng=1 as=0.6766p ad=0.6766p ps=4.08u pd=4.08u m=28
+XRbx5 bx5 vss vss rhigh w=0.5u l=3u m=1
+XRby5 by5 vss vss rhigh w=0.5u l=3u m=1
+XCcp p ckp cap_cmomf w=4.6u l=16.89u mmin=1 mmax=4 subblock=0 m=1
+XCcn n ckn cap_cmomf w=4.6u l=16.89u mmin=1 mmax=4 subblock=0 m=1
+XRcm1 vdd cmc vss rppd w=0.5u l=15.295u m=1 ; target 8 kOhm
+XRcm2 cmc vss vss rppd w=0.5u l=30.865u m=1 ; target 16 kOhm
+XRcp ckp cmc vss rhigh w=0.5u l=7.355u m=1
+XRcn ckn cmc vss rhigh w=0.5u l=7.355u m=1
+XFt0p ft0 p ft0 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt1p ft1 p ft1 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt2p ft2 p ft2 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt3p ft3 p ft3 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt4p ft4 p ft4 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt5p ft5 p ft5 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt6p ft6 p ft6 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt7p ft7 p ft7 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt8p ft8 p ft8 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt9p ft9 p ft9 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt10p ft10 p ft10 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt11p ft11 p ft11 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt12p ft12 p ft12 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt13p ft13 p ft13 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt14p ft14 p ft14 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFb0p f0 p f0 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFb1p f1 p f1 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.0781p ad=0.0781p ps=0.98u pd=0.98u m=2
+XFb2p f2 p f2 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.06685p ad=0.06685p ps=0.83u pd=0.83u m=4
+XFb3p f3 p f3 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.06123p ad=0.06123p ps=0.755u pd=0.755u m=8
+XFb4p f4 p f4 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05841p ad=0.05841p ps=0.7175u pd=0.7175u m=16
+XFm0p mt0 p mt0 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm1p mt1 p mt1 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm2p mt2 p mt2 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm3p mt3 p mt3 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm4p mt4 p mt4 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm5p mt5 p mt5 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm6p mt6 p mt6 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm7p mt7 p mt7 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm8p mt8 p mt8 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm9p mt9 p mt9 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm10p mt10 p mt10 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm11p mt11 p mt11 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm12p mt12 p mt12 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm13p mt13 p mt13 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm14p mt14 p mt14 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm15p mt15 p mt15 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm16p mt16 p mt16 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm17p mt17 p mt17 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm18p mt18 p mt18 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm19p mt19 p mt19 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm20p mt20 p mt20 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm21p mt21 p mt21 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFop mod_ovr p mod_ovr vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05935p ad=0.05935p ps=0.73u pd=0.73u m=12
+XFt0n ft0 n ft0 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt1n ft1 n ft1 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt2n ft2 n ft2 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt3n ft3 n ft3 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt4n ft4 n ft4 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt5n ft5 n ft5 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt6n ft6 n ft6 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt7n ft7 n ft7 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt8n ft8 n ft8 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt9n ft9 n ft9 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt10n ft10 n ft10 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt11n ft11 n ft11 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt12n ft12 n ft12 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt13n ft13 n ft13 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFt14n ft14 n ft14 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05701p ad=0.05701p ps=0.6987u pd=0.6987u m=32
+XFb0n f0 n f0 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFb1n f1 n f1 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.0781p ad=0.0781p ps=0.98u pd=0.98u m=2
+XFb2n f2 n f2 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.06685p ad=0.06685p ps=0.83u pd=0.83u m=4
+XFb3n f3 n f3 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.06123p ad=0.06123p ps=0.755u pd=0.755u m=8
+XFb4n f4 n f4 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05841p ad=0.05841p ps=0.7175u pd=0.7175u m=16
+XFm0n mt0 n mt0 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm1n mt1 n mt1 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm2n mt2 n mt2 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm3n mt3 n mt3 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm4n mt4 n mt4 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm5n mt5 n mt5 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm6n mt6 n mt6 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm7n mt7 n mt7 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm8n mt8 n mt8 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm9n mt9 n mt9 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm10n mt10 n mt10 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm11n mt11 n mt11 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm12n mt12 n mt12 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm13n mt13 n mt13 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm14n mt14 n mt14 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm15n mt15 n mt15 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm16n mt16 n mt16 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm17n mt17 n mt17 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm18n mt18 n mt18 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm19n mt19 n mt19 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm20n mt20 n mt20 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFm21n mt21 n mt21 vss sg13_lv_nmos w=0.28u l=0.13u ng=1 m=1
+XFon mod_ovr n mod_ovr vss sg13_lv_nmos w=0.28u l=0.13u ng=1 as=0.05935p ad=0.05935p ps=0.73u pd=0.73u m=12
+.ends rf_core

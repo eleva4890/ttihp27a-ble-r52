@@ -1,0 +1,1 @@
+{"cases": [{"f_hz": [1.0, 10000000.0], "pair_rms_hz": 0.0, "ramp_khz": 20.8, "step_khz": 5.0, "tail_hz2_per_hz": [0.0, 0.0]}], "kind": "drift"}

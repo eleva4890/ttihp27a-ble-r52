@@ -1,0 +1,1547 @@
+{
+  "abort_policy": {
+    "max_oracle_failures": 2,
+    "physical_impossibility_pct": 30,
+    "stagnation_limit": 3
+  },
+  "atomic_gates": {
+    "W_bias_lay": {
+      "budget_axes": [
+        "area_um2"
+      ],
+      "corners": [
+        "tt"
+      ],
+      "oracle_cmd": "verify/run_work.py",
+      "recipe": "ttihp27a-ble-W_bias_lay/v2",
+      "required_checks": [
+        "gds_precheck",
+        "drc",
+        "lvs",
+        "pex"
+      ],
+      "testbench": "verify/run_work.py"
+    },
+    "W_bias_sch": {
+      "budget_axes": [
+        "idd_ua"
+      ],
+      "corners": [
+        "tt",
+        "ss",
+        "ff",
+        "sf",
+        "fs"
+      ],
+      "oracle_cmd": "verify/run_work.py",
+      "recipe": "ttihp27a-ble-W_bias_sch/v2",
+      "required_checks": [
+        "settling",
+        "hold_drift",
+        "reference_out",
+        "area_estimate"
+      ],
+      "testbench": "verify/run_work.py"
+    },
+    "W_coil_lay": {
+      "budget_axes": [
+        "area_um2"
+      ],
+      "corners": [
+        "tt"
+      ],
+      "oracle_cmd": "verify/run_work.py",
+      "recipe": "ttihp27a-ble-W_coil_lay/v2",
+      "required_checks": [
+        "gds_precheck",
+        "drc"
+      ],
+      "testbench": "verify/run_work.py"
+    },
+    "W_dig_lay": {
+      "budget_axes": [
+        "area_um2"
+      ],
+      "corners": [
+        "tt"
+      ],
+      "oracle_cmd": "verify/run_work.py",
+      "recipe": "ttihp27a-ble-W_dig_lay/v2",
+      "required_checks": [
+        "gds_precheck",
+        "gate_level",
+        "timing",
+        "drc",
+        "lvs"
+      ],
+      "testbench": "verify/run_work.py"
+    },
+    "W_dig_rtl": {
+      "budget_axes": [
+        "idd_ua"
+      ],
+      "corners": [
+        "tt",
+        "ss",
+        "ff",
+        "sf",
+        "fs"
+      ],
+      "oracle_cmd": "verify/run_work.py",
+      "recipe": "ttihp27a-ble-W_dig_rtl/v2",
+      "required_checks": [
+        "rtl_regression",
+        "synth_area",
+        "analog_lines",
+        "lock_window"
+      ],
+      "testbench": "verify/run_work.py"
+    },
+    "W_div_lay": {
+      "budget_axes": [
+        "area_um2"
+      ],
+      "corners": [
+        "tt"
+      ],
+      "oracle_cmd": "verify/run_work.py",
+      "recipe": "ttihp27a-ble-W_div_lay/v2",
+      "required_checks": [
+        "gds_precheck",
+        "drc",
+        "lvs",
+        "pex"
+      ],
+      "testbench": "verify/run_work.py"
+    },
+    "W_div_sch": {
+      "budget_axes": [
+        "idd_ua"
+      ],
+      "corners": [
+        "tt",
+        "ss",
+        "ff",
+        "sf",
+        "fs"
+      ],
+      "oracle_cmd": "verify/run_work.py",
+      "recipe": "ttihp27a-ble-W_div_sch/v2",
+      "required_checks": [
+        "divide_by_8",
+        "area_estimate"
+      ],
+      "testbench": "verify/run_work.py"
+    },
+    "W_rf_lay": {
+      "budget_axes": [
+        "area_um2"
+      ],
+      "corners": [
+        "tt"
+      ],
+      "oracle_cmd": "verify/run_work.py",
+      "recipe": "ttihp27a-ble-W_rf_lay/v2",
+      "required_checks": [
+        "gds_precheck",
+        "drc",
+        "lvs",
+        "pex",
+        "tank_loss"
+      ],
+      "testbench": "verify/run_work.py"
+    },
+    "W_rf_sch": {
+      "budget_axes": [
+        "idd_ua"
+      ],
+      "corners": [
+        "tt",
+        "ss",
+        "ff",
+        "sf",
+        "fs"
+      ],
+      "oracle_cmd": "verify/run_work.py",
+      "recipe": "ttihp27a-ble-W_rf_sch/v2",
+      "required_checks": [
+        "startup",
+        "tuning_range",
+        "kvdd",
+        "sensitivity",
+        "divider_drive",
+        "fine_mod_lines",
+        "area_estimate"
+      ],
+      "testbench": "verify/run_work.py"
+    },
+    "W_txio_lay": {
+      "budget_axes": [
+        "area_um2"
+      ],
+      "corners": [
+        "tt"
+      ],
+      "oracle_cmd": "verify/run_work.py",
+      "recipe": "ttihp27a-ble-W_txio_lay/v2",
+      "required_checks": [
+        "gds_precheck",
+        "drc",
+        "lvs",
+        "pex"
+      ],
+      "testbench": "verify/run_work.py"
+    },
+    "W_txio_sch": {
+      "budget_axes": [
+        "idd_ua"
+      ],
+      "corners": [
+        "tt",
+        "ss",
+        "ff",
+        "sf",
+        "fs"
+      ],
+      "oracle_cmd": "verify/run_work.py",
+      "recipe": "ttihp27a-ble-W_txio_sch/v2",
+      "required_checks": [
+        "amplitude_range",
+        "tap_power",
+        "ibias_off_leak",
+        "area_estimate"
+      ],
+      "testbench": "verify/run_work.py"
+    },
+    "W_top_lay": {
+      "budget_axes": [
+        "area_um2"
+      ],
+      "corners": [
+        "tt"
+      ],
+      "oracle_cmd": "verify/run_top.py",
+      "recipe": "ttihp27a-ble-W_top_lay/v1",
+      "required_checks": [
+        "tile_format",
+        "blocks_match",
+        "drc",
+        "lvs"
+      ],
+      "testbench": "verify/run_top.py"
+    }
+  },
+  "dag": {
+    "integration_nodes": [
+      "I_top"
+    ],
+    "work_nodes": [
+      "W_rf_sch",
+      "W_bias_sch",
+      "W_div_sch",
+      "W_txio_sch",
+      "W_dig_rtl",
+      "W_coil_lay",
+      "W_rf_lay",
+      "W_bias_lay",
+      "W_div_lay",
+      "W_txio_lay",
+      "W_dig_lay",
+      "W_top_lay"
+    ]
+  },
+  "epoch": 1,
+  "regret_policy": {
+    "failure_weight": 1000000,
+    "target_gap_weight": 10000,
+    "max_defect_risk_ppm": 5000,
+    "min_net_evi": 25,
+    "stale_reverify_weight": 150
+  },
+  "schema": "prism.development-plan/v1",
+  "subagent_tasks": {
+    "W_bias_lay": {
+      "architect": "Propose layout floorplan for hv tail, 10 pF S/H, >=20 um M3/M4 optical shield matching W_bias_sch (no supply decoupling in this cell: it sits on the tile, W_top_lay)",
+      "builder": "Edit only workspace/cells/W_bias_lay/layout.gds",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "Audit DRC, cross-Work hash-bound LVS against W_bias_sch/netlist.spice, hold-node PEX coupling, optical shield overhang, and area",
+      "write_scope": [
+        "workspace/cells/W_bias_lay/layout.gds"
+      ]
+    },
+    "W_bias_sch": {
+      "architect": "Propose topology and PVT corner sizing for bias reference, self-cascode hv tail (160x 20/0.45 um over 160x 20/1 um on held vtail, cs output), and S/H",
+      "builder": "Edit only workspace/cells/W_bias_sch/netlist.spice",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "Independently audit PVT settling, switch leakage, noise/ripple-induced K_VDD drift, and oracle integrity of W_bias_sch",
+      "write_scope": [
+        "workspace/cells/W_bias_sch/netlist.spice"
+      ]
+    },
+    "W_coil_lay": {
+      "architect": "Propose manufacturable 180x260 um 2-turn 9 um M2/M3/M4 parallel coil with M1 crossunder inside 210x309 um keep-out with 0 DRC violations",
+      "builder": "Edit only workspace/cells/W_coil_lay/coil.gds",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "Audit M2/M3/M4 + M1 layer compliance, 5 nm grid, 45/90-deg angles, discrete via arrays, equality with the field-simulated coil (metals, via positions and via counts), and PDK DRC of W_coil_lay",
+      "write_scope": [
+        "workspace/cells/W_coil_lay/coil.gds"
+      ]
+    },
+    "W_dig_lay": {
+      "architect": "Propose standard-cell placement, clock tree, and routing strategy inside 200.16x173.88 um box matching W_dig_rtl",
+      "builder": "Edit only workspace/cells/W_dig_lay/layout.gds and workspace/cells/W_dig_lay/gate.v",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "Audit closed-loop P0 gate-level packet bit-exactness, packets decoded from the modulation lines with valid CRC on channels 37/38/39, cell area vs W_dig_rtl, DRC, and LVS of W_dig_lay",
+      "write_scope": [
+        "workspace/cells/W_dig_lay/layout.gds",
+        "workspace/cells/W_dig_lay/gate.v"
+      ]
+    },
+    "W_dig_rtl": {
+      "architect": "Propose synthesizable P0 ble_core RTL architecture for ADPLL lock controller, BLE Ch.37/38/39 packet generator, mod_ds, and SPI slave",
+      "builder": "Edit only workspace/cells/W_dig_rtl/{ble_core.v,adpll.v,pkt_gen.v,spi_slave.v,mod_ds.v,ble_consts.vh}",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "Independently audit closed-loop P0 testbench bit-exact Ch.37/38/39 code streams, latch-free synthesis, and stdcell area of W_dig_rtl",
+      "write_scope": [
+        "workspace/cells/W_dig_rtl/ble_core.v",
+        "workspace/cells/W_dig_rtl/adpll.v",
+        "workspace/cells/W_dig_rtl/pkt_gen.v",
+        "workspace/cells/W_dig_rtl/spi_slave.v",
+        "workspace/cells/W_dig_rtl/mod_ds.v",
+        "workspace/cells/W_dig_rtl/ble_consts.vh"
+      ]
+    },
+    "W_div_lay": {
+      "architect": "Propose compact layout for CML /2, AC-coupled CMOS converter, and divide-by-4 flip-flops with <=15 fF output wiring",
+      "builder": "Edit only workspace/cells/W_div_lay/layout.gds",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "Audit DRC, cross-Work hash-bound LVS against W_div_sch/netlist.spice, and fdiv8 PEX capacitance of W_div_lay",
+      "write_scope": [
+        "workspace/cells/W_div_lay/layout.gds"
+      ]
+    },
+    "W_div_sch": {
+      "architect": "Propose transistor sizing for CML /2, AC-coupled CML-to-CMOS converter (wn=4 um), and divide-by-4 stages across +-15% load resistor spread",
+      "builder": "Edit only workspace/cells/W_div_sch/netlist.spice",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "Independently audit 2.2..2.9 GHz divide-by-8 ratio, rail-to-rail CMOS swing, and RL +-15% corners of W_div_sch",
+      "write_scope": [
+        "workspace/cells/W_div_sch/netlist.spice"
+      ]
+    },
+    "W_rf_lay": {
+      "architect": "Propose half-finger pair, M3/M4 tank bus, MOM bank, and shared-bar fine bank layout keeping differential tank wiring <=231 fF and its series resistance <=600 mOhm (contract.json, DEC-10)",
+      "builder": "Edit only workspace/cells/W_rf_lay/layout.gds",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "Audit DRC, cross-Work hash-bound LVS against W_rf_sch/netlist.spice, Magic-extracted differential tank capacitance (<=231 fF) and tank_loss (<=600 mOhm) of W_rf_lay",
+      "write_scope": [
+        "workspace/cells/W_rf_lay/layout.gds"
+      ]
+    },
+    "W_rf_sch": {
+      "architect": "Propose sizing for LC-DCO NMOS/PMOS cross-coupled pair (common source cs), 6-bit MOM coarse bank, fine/mod bank, 1 pF from cs to the supply, and the coupling capacitors of the ckp/ckn outputs (the complete divide-by-8 is W_div_sch)",
+      "builder": "Edit only workspace/cells/W_rf_sch/netlist.spice",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "Independently audit SS 1.08 V startup margin on fp_lqmin, 2480 MHz tuning coverage on fp_ring/fp_lo, K_VDD with the held gate at every reaching code (280/160/60 MHz/V, owner decision DEC-13), divider drive at both ends of the reference current, and oracle integrity of W_rf_sch",
+      "write_scope": [
+        "workspace/cells/W_rf_sch/netlist.spice"
+      ]
+    },
+    "W_txio_lay": {
+      "architect": "Propose compact layout for amplitude DAC, ua[2] RF monitor tap, and ua[0..1] analog switches",
+      "builder": "Edit only workspace/cells/W_txio_lay/layout.gds",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "Audit DRC, cross-Work hash-bound LVS against W_txio_sch/netlist.spice, and ua[2] RF tap parasitic capacitance of W_txio_lay",
+      "write_scope": [
+        "workspace/cells/W_txio_lay/layout.gds"
+      ]
+    },
+    "W_txio_sch": {
+      "architect": "Propose topology and sizing for >=30 dB amplitude control DAC, ua[2] RF monitor tap into 50 Ohm || 570 fF, and ua[0..1] switches",
+      "builder": "Edit only workspace/cells/W_txio_sch/netlist.spice",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "Independently audit >=30 dB dynamic range, ua[2] tap attenuation, measured switch Ron/isolation, and zero static Idd of W_txio_sch",
+      "write_scope": [
+        "workspace/cells/W_txio_sch/netlist.spice"
+      ]
+    },
+    "W_top_lay": {
+      "architect": "Propose the assembly of the 2x2 analog tile: block placement of governance/connections.json, full-height supply stripes, coil feed at the P0 heights, pins of the official template, and the supply decoupling listed in governance/connections.json (14.6 pF)",
+      "builder": "Edit only workspace/cells/W_top_lay/top.gds and workspace/cells/W_top_lay/top.lef",
+      "escalation": "level1_eco_or_human_review",
+      "max_attempts": 3,
+      "reviewer": "Audit the connection table against every netlist, number and size of the decoupling capacitors (part of the LVS reference), the supply and clock wiring, DRC and LVS of the tile, and the shuttle's pin, stripe and layer rules",
+      "write_scope": [
+        "workspace/cells/W_top_lay/top.gds",
+        "workspace/cells/W_top_lay/top.lef"
+      ]
+    }
+  },
+  "timeouts": {
+    "evidence_sec": 7200,
+    "oracle_sec": 2700
+  },
+  "ralplan": {
+    "step_sec": 600,
+    "max_steps": 12,
+    "total_sec": 7200,
+    "stall_steps": 3,
+    "wrap_up_sec": 90
+  },
+  "integration_gate": {
+    "node": "I_top",
+    "oracle_cmd": "verify/run_top.py",
+    "testbench": "verify/run_top.py",
+    "recipe": "ttihp27a-ble-I_top/v1",
+    "corners": [
+      "ff",
+      "ss",
+      "tt"
+    ],
+    "required_checks": [
+      "tile_format",
+      "blocks_match",
+      "drc",
+      "lvs",
+      "pex_post_sim"
+    ]
+  },
+  "design_contract": {
+    "schema": "prism.design-contract/v1",
+    "requirements": {
+      "SP-AREA": {
+        "mode": "deterministic",
+        "node": "W_top_lay",
+        "check": "tile_format",
+        "metric": "tile_area_1e4um2",
+        "owner": "architect",
+        "direction": "max",
+        "limit_scaled": 1316202048,
+        "scale": 10000,
+        "unit": "um2",
+        "domain": {
+          "tile": [
+            "2x2 analog"
+          ]
+        },
+        "conditions": {
+          "tile": {
+            "tile": "2x2 analog"
+          }
+        },
+        "idealizations": [],
+        "invalid_policy": "reject",
+        "evidence_format": "condition-values/v1",
+        "stimulus": "outline of the drawn tile",
+        "window": "one layout",
+        "calculation": "width x height of the bounding box in nm",
+        "rounding": "up to 1e-4 um2",
+        "description": "Official outline tt_analog_2x2.def: 419.52 x 313.74 um = 131620.2048 um2, exactly",
+        "evidence": "sp-area.values.json"
+      },
+      "SP-IDD": {
+        "mode": "deterministic",
+        "node": "I_top",
+        "check": "pex_post_sim",
+        "metric": "wireless_idd_ua",
+        "owner": "architect",
+        "direction": "max",
+        "limit_scaled": 10000,
+        "scale": 1,
+        "unit": "uA",
+        "domain": {
+          "mode": [
+            "wireless"
+          ]
+        },
+        "conditions": {
+          "wireless": {
+            "mode": "wireless"
+          }
+        },
+        "idealizations": [
+          "digital core counted with its allocation of 950 uA, not simulated",
+          "peaks of all blocks taken as simultaneous"
+        ],
+        "invalid_policy": "reject",
+        "evidence_format": "condition-values/v1",
+        "stimulus": "oscillator with the wiring of the tile at every simulated corner, temperature and supply",
+        "window": "mean over the second half of each run",
+        "calculation": "largest oscillator current plus the full allocations of divider, bias and digital core",
+        "rounding": "up to 1 uA",
+        "evidence": "sp-idd.values.json"
+      },
+      "SP-STARTUP": {
+        "mode": "deterministic",
+        "node": "W_rf_sch",
+        "check": "startup",
+        "metric": "startup_margin_permille",
+        "owner": "architect",
+        "direction": "min",
+        "limit_scaled": 1300,
+        "scale": 1,
+        "unit": "",
+        "domain": {
+          "corner": [
+            "ss"
+          ],
+          "temperature": {
+            "min": -40,
+            "max": 85,
+            "unit": "C"
+          },
+          "supply": [
+            1080
+          ]
+        },
+        "conditions": {
+          "ss_m40": {
+            "corner": "ss",
+            "temperature": -40,
+            "supply": 1080
+          },
+          "ss_0": {
+            "corner": "ss",
+            "temperature": 0,
+            "supply": 1080
+          },
+          "ss_85": {
+            "corner": "ss",
+            "temperature": 85,
+            "supply": 1080
+          }
+        },
+        "idealizations": [
+          "tank wiring as lumped C and R at the contract limits"
+        ],
+        "invalid_policy": "reject",
+        "evidence_format": "condition-values/v1",
+        "stimulus": "start from a small imbalance, coil with the smallest L x Q, smallest tail current, tank wiring at its limit",
+        "window": "150 ns; oscillates if the amplitude of the last 10 % is above 50 mV and at least 98 % of that at 70 to 80 %",
+        "calculation": "coil Q divided by the lowest Q from which every higher simulated Q oscillates",
+        "rounding": "nearest 1/1000",
+        "evidence": "sp-startup.values.json"
+      },
+      "SP-DRIFT": {
+        "mode": "deterministic",
+        "node": "W_bias_sch",
+        "check": "hold_drift",
+        "metric": "worst_packet_drift_hz",
+        "owner": "architect",
+        "direction": "max",
+        "limit_scaled": 34000,
+        "scale": 1000,
+        "unit": "kHz",
+        "domain": {
+          "corner": [
+            "tt",
+            "ss",
+            "ff",
+            "sf",
+            "fs"
+          ],
+          "temperature": {
+            "min": -40,
+            "max": 85,
+            "unit": "C"
+          },
+          "supply": {
+            "min": 1080,
+            "max": 1320,
+            "unit": "mV"
+          }
+        },
+        "conditions": {
+          "tt_27_1200": {
+            "corner": "tt",
+            "temperature": 27,
+            "supply": 1200
+          },
+          "tt_m40_1080": {
+            "corner": "tt",
+            "temperature": -40,
+            "supply": 1080
+          },
+          "tt_m40_1320": {
+            "corner": "tt",
+            "temperature": -40,
+            "supply": 1320
+          },
+          "tt_85_1080": {
+            "corner": "tt",
+            "temperature": 85,
+            "supply": 1080
+          },
+          "tt_85_1320": {
+            "corner": "tt",
+            "temperature": 85,
+            "supply": 1320
+          },
+          "ss_m40_1080": {
+            "corner": "ss",
+            "temperature": -40,
+            "supply": 1080
+          },
+          "ss_m40_1320": {
+            "corner": "ss",
+            "temperature": -40,
+            "supply": 1320
+          },
+          "ss_85_1080": {
+            "corner": "ss",
+            "temperature": 85,
+            "supply": 1080
+          },
+          "ss_85_1320": {
+            "corner": "ss",
+            "temperature": 85,
+            "supply": 1320
+          },
+          "ff_m40_1080": {
+            "corner": "ff",
+            "temperature": -40,
+            "supply": 1080
+          },
+          "ff_m40_1320": {
+            "corner": "ff",
+            "temperature": -40,
+            "supply": 1320
+          },
+          "ff_85_1080": {
+            "corner": "ff",
+            "temperature": 85,
+            "supply": 1080
+          },
+          "ff_85_1320": {
+            "corner": "ff",
+            "temperature": 85,
+            "supply": 1320
+          },
+          "sf_m40_1080": {
+            "corner": "sf",
+            "temperature": -40,
+            "supply": 1080
+          },
+          "sf_m40_1320": {
+            "corner": "sf",
+            "temperature": -40,
+            "supply": 1320
+          },
+          "sf_85_1080": {
+            "corner": "sf",
+            "temperature": 85,
+            "supply": 1080
+          },
+          "sf_85_1320": {
+            "corner": "sf",
+            "temperature": 85,
+            "supply": 1320
+          },
+          "fs_m40_1080": {
+            "corner": "fs",
+            "temperature": -40,
+            "supply": 1080
+          },
+          "fs_m40_1320": {
+            "corner": "fs",
+            "temperature": -40,
+            "supply": 1320
+          },
+          "fs_85_1080": {
+            "corner": "fs",
+            "temperature": 85,
+            "supply": 1080
+          },
+          "fs_85_1320": {
+            "corner": "fs",
+            "temperature": 85,
+            "supply": 1320
+          }
+        },
+        "idealizations": [
+          "photo current 0.5 pA behind shield and black encapsulation",
+          "temperature change of 8 mK per packet (10 ms warm-up, at most 100 K/W)",
+          "supply step of 4.8 uA x 5 ohm",
+          "oscillator sensitivities at their contract limits, which W_rf_sch and I_top verify"
+        ],
+        "invalid_policy": "reject",
+        "evidence_format": "condition-values/v1",
+        "stimulus": "packet of 208 us with open sample switch, 151200 simulated packets per condition, fixed seed",
+        "window": "blocks of 10 us against the first 8 us",
+        "calculation": "99.9 % value of the largest deviation inside a packet",
+        "rounding": "up to 1 Hz",
+        "evidence": "sp-drift.values.json"
+      },
+      "SP-MODSTEP": {
+        "mode": "deterministic",
+        "node": "W_rf_sch",
+        "check": "fine_mod_lines",
+        "metric": "mod_step_hz",
+        "owner": "architect",
+        "direction": "range",
+        "limit_scaled": 23000,
+        "scale": 1,
+        "unit": "Hz",
+        "domain": {
+          "corner": [
+            "tt",
+            "ss",
+            "ff",
+            "sf",
+            "fs"
+          ],
+          "temperature": {
+            "min": -40,
+            "max": 85,
+            "unit": "C"
+          },
+          "supply": {
+            "min": 1080,
+            "max": 1320,
+            "unit": "mV"
+          }
+        },
+        "conditions": {
+          "tt_27_1200": {
+            "corner": "tt",
+            "temperature": 27,
+            "supply": 1200
+          },
+          "tt_m40_1080": {
+            "corner": "tt",
+            "temperature": -40,
+            "supply": 1080
+          },
+          "tt_m40_1320": {
+            "corner": "tt",
+            "temperature": -40,
+            "supply": 1320
+          },
+          "tt_85_1080": {
+            "corner": "tt",
+            "temperature": 85,
+            "supply": 1080
+          },
+          "tt_85_1320": {
+            "corner": "tt",
+            "temperature": 85,
+            "supply": 1320
+          },
+          "ss_m40_1080": {
+            "corner": "ss",
+            "temperature": -40,
+            "supply": 1080
+          },
+          "ss_m40_1320": {
+            "corner": "ss",
+            "temperature": -40,
+            "supply": 1320
+          },
+          "ss_85_1080": {
+            "corner": "ss",
+            "temperature": 85,
+            "supply": 1080
+          },
+          "ss_85_1320": {
+            "corner": "ss",
+            "temperature": 85,
+            "supply": 1320
+          },
+          "ff_m40_1080": {
+            "corner": "ff",
+            "temperature": -40,
+            "supply": 1080
+          },
+          "ff_m40_1320": {
+            "corner": "ff",
+            "temperature": -40,
+            "supply": 1320
+          },
+          "ff_85_1080": {
+            "corner": "ff",
+            "temperature": 85,
+            "supply": 1080
+          },
+          "ff_85_1320": {
+            "corner": "ff",
+            "temperature": 85,
+            "supply": 1320
+          },
+          "sf_m40_1080": {
+            "corner": "sf",
+            "temperature": -40,
+            "supply": 1080
+          },
+          "sf_m40_1320": {
+            "corner": "sf",
+            "temperature": -40,
+            "supply": 1320
+          },
+          "sf_85_1080": {
+            "corner": "sf",
+            "temperature": 85,
+            "supply": 1080
+          },
+          "sf_85_1320": {
+            "corner": "sf",
+            "temperature": 85,
+            "supply": 1320
+          },
+          "fs_m40_1080": {
+            "corner": "fs",
+            "temperature": -40,
+            "supply": 1080
+          },
+          "fs_m40_1320": {
+            "corner": "fs",
+            "temperature": -40,
+            "supply": 1320
+          },
+          "fs_85_1080": {
+            "corner": "fs",
+            "temperature": 85,
+            "supply": 1080
+          },
+          "fs_85_1320": {
+            "corner": "fs",
+            "temperature": 85,
+            "supply": 1320
+          }
+        },
+        "idealizations": [
+          "tank wiring as lumped C and R at the contract limits"
+        ],
+        "invalid_policy": "reject",
+        "evidence_format": "condition-values/v1",
+        "min_scaled": 23000,
+        "max_scaled": 60000,
+        "stimulus": "all 22 modulation lines low, then high, coarse code nearest to 2480 MHz",
+        "window": "second half of 60 ns",
+        "calculation": "frequency difference divided by 22",
+        "rounding": "nearest 1 Hz",
+        "evidence": "sp-modstep.values.json"
+      },
+      "SP-BAND": {
+        "mode": "deterministic",
+        "node": "W_rf_sch",
+        "check": "tuning_range",
+        "metric": "band_margin_khz",
+        "owner": "architect",
+        "direction": "min",
+        "limit_scaled": 0,
+        "scale": 1,
+        "unit": "kHz",
+        "domain": {
+          "edge": [
+            "top",
+            "bottom"
+          ],
+          "temperature": {
+            "min": 0,
+            "max": 85,
+            "unit": "C"
+          }
+        },
+        "conditions": {
+          "top_cold": {
+            "edge": "top",
+            "temperature": 0
+          },
+          "top_hot": {
+            "edge": "top",
+            "temperature": 85
+          },
+          "bottom_cold": {
+            "edge": "bottom",
+            "temperature": 0
+          },
+          "bottom_hot": {
+            "edge": "bottom",
+            "temperature": 85
+          }
+        },
+        "idealizations": [
+          "tank wiring as lumped C and R, C of the layout plus 10 % at the top and minus 10 % at the bottom",
+          "gate capacitance of the devices between the two limits fitted to silicon (see model_interpretations)"
+        ],
+        "invalid_policy": "reject",
+        "evidence_format": "condition-values/v1",
+        "stimulus": "top (lowest frequency at code 0): FF, 1.32 V, largest coil L, MOM and wiring; bottom (highest frequency at code 63): SS, 1.08 and 1.32 V, smallest coil L, MOM and wiring",
+        "window": "second half of 100 ns",
+        "calculation": "distance of the band edge from 2480 MHz, smallest value of the listed runs",
+        "rounding": "nearest 1 kHz",
+        "evidence": "sp-band.values.json"
+      },
+      "SP-HOLDREF": {
+        "mode": "deterministic",
+        "node": "I_top",
+        "check": "pex_post_sim",
+        "metric": "tile_hold_couple_ref_af",
+        "owner": "architect",
+        "direction": "max",
+        "limit_scaled": 10000,
+        "scale": 1000,
+        "unit": "fF",
+        "domain": {
+          "net": [
+            "vb_ref",
+            "ibias_div"
+          ]
+        },
+        "conditions": {
+          "vb_ref": {
+            "net": "vb_ref"
+          },
+          "ibias_div": {
+            "net": "ibias_div"
+          }
+        },
+        "idealizations": [],
+        "invalid_policy": "reject",
+        "evidence_format": "condition-values/v1",
+        "stimulus": "extraction of the finished tile",
+        "window": "one layout",
+        "calculation": "extracted capacitance between the held gate and the reference line",
+        "rounding": "up to 1 aF",
+        "evidence": "sp-holdref.values.json"
+      },
+      "SP-STA": {
+        "mode": "deterministic",
+        "node": "W_dig_lay",
+        "check": "timing",
+        "metric": "sta_slack_min_ps",
+        "owner": "architect",
+        "direction": "min",
+        "limit_scaled": 0,
+        "scale": 1,
+        "unit": "ps",
+        "domain": {
+          "analysis": [
+            "setup",
+            "hold"
+          ],
+          "corner": [
+            "fast",
+            "typ",
+            "slow"
+          ]
+        },
+        "conditions": {
+          "setup_fast": {
+            "analysis": "setup",
+            "corner": "fast"
+          },
+          "setup_typ": {
+            "analysis": "setup",
+            "corner": "typ"
+          },
+          "setup_slow": {
+            "analysis": "setup",
+            "corner": "slow"
+          },
+          "hold_fast": {
+            "analysis": "hold",
+            "corner": "fast"
+          },
+          "hold_typ": {
+            "analysis": "hold",
+            "corner": "typ"
+          },
+          "hold_slow": {
+            "analysis": "hold",
+            "corner": "slow"
+          }
+        },
+        "idealizations": [
+          "wire capacitance at its nominal value only",
+          "asynchronous inputs excluded by intention"
+        ],
+        "invalid_policy": "reject",
+        "evidence_format": "condition-values/v1",
+        "stimulus": "clk 62.5 ns, fdiv8 2.759 ns, uncertainty 0.25 ns setup and 0.15 ns hold",
+        "window": "all paths of both clocks",
+        "calculation": "slack of the frozen analysis of exactly this netlist and layout, clocks and margins compared",
+        "rounding": "down to 1 ps",
+        "evidence": "sp-sta.values.json"
+      }
+    },
+    "qualification": {
+      "SP-AREA": {
+        "kind": "numeric",
+        "source": "tt_analog_2x2.def and arithmetic",
+        "cases": {
+          "good": {
+            "input": "verify/fixtures/g1/area_good.json",
+            "sha256": "c72018abdaff735c0d9ce941bf00b5f4704e02015c97ad20aa3af124598565df",
+            "expected": {
+              "area": 1316202048
+            }
+          },
+          "bad": {
+            "input": "verify/fixtures/g1/area_bad.json",
+            "sha256": "48c445544a7a28597c5d57988d1e66832a3046aeb3c1581d08fb0ca646716f6b",
+            "expected": {
+              "area": 1316217735
+            }
+          },
+          "boundary": {
+            "input": "verify/fixtures/g1/area_boundary.json",
+            "sha256": "cc8635acd80e0e77c66475f0e100ae494c14ac6bb7b7f7c9df856dc649843567",
+            "expected": {
+              "area": 1316205186
+            }
+          },
+          "missing": {
+            "input": "verify/fixtures/g1/area_missing.json",
+            "sha256": "3acb42c2e3c5d2719afb3ef9534dcd0e187809f579ef41083234900519b6e4d9",
+            "expected": {
+              "refused": 1
+            },
+            "expected_valid": false
+          }
+        }
+      },
+      "SP-IDD": {
+        "kind": "numeric",
+        "source": "sum by hand",
+        "cases": {
+          "good": {
+            "input": "verify/fixtures/g1/idd_good.json",
+            "sha256": "e03af742505393b1ae901fe5ccb4685e49f84c9dbb4409225ba6666ff77ef01d",
+            "expected": {
+              "supply_ua": 9569
+            }
+          },
+          "bad": {
+            "input": "verify/fixtures/g1/idd_bad.json",
+            "sha256": "fc10f496974236eb3d256d7a5225eff5b4d5d6469db787c1cf830f690285a992",
+            "expected": {
+              "supply_ua": 10001
+            }
+          },
+          "boundary": {
+            "input": "verify/fixtures/g1/idd_boundary.json",
+            "sha256": "0763b49792cc179b4c684ec2f3f22b1b6d5eed4024f8f3c4e6ebd5c13b7e6130",
+            "expected": {
+              "supply_ua": 10000
+            }
+          },
+          "missing": {
+            "input": "verify/fixtures/g1/idd_missing.json",
+            "sha256": "506eda2feb6f9aaa2213ba8ab23f0df8c64eb635a7bc88109d5c9a5bf1b276eb",
+            "expected": {
+              "refused": 1
+            },
+            "expected_valid": false
+          }
+        }
+      },
+      "SP-STARTUP": {
+        "kind": "numeric",
+        "source": "quotients by hand",
+        "cases": {
+          "good": {
+            "input": "verify/fixtures/g1/startup_good.json",
+            "sha256": "b9663c3585c928984091af396301b055e3835a2fdc2161ed94d85012088d65e8",
+            "expected": {
+              "margin": 1300
+            }
+          },
+          "bad": {
+            "input": "verify/fixtures/g1/startup_bad.json",
+            "sha256": "07a5561c80989ec7a96688f6b1b2bbee69085938f70de3f8cf5b84d24878d372",
+            "expected": {
+              "margin": 1182
+            }
+          },
+          "boundary": {
+            "input": "verify/fixtures/g1/startup_gap.json",
+            "sha256": "450826c6c06ea620214edb666bee84b36a6ac33b1baa7f2804a5795c38eb48aa",
+            "expected": {
+              "margin": 1083
+            }
+          },
+          "missing": {
+            "input": "verify/fixtures/g1/startup_missing.json",
+            "sha256": "407c67d05b44ca8a8ab054bf9a88ee9602ff7cd004662d972887d4e3550cb8c0",
+            "expected": {
+              "refused": 1
+            },
+            "expected_valid": false
+          }
+        }
+      },
+      "SP-DRIFT": {
+        "kind": "numeric",
+        "source": "ramp and step without noise: 191/208 of the ramp, plus the step",
+        "cases": {
+          "good": {
+            "input": "verify/fixtures/g1/drift_good.json",
+            "sha256": "96ede45ed7c6aeeccf782dac0b186497c702b56b68d840b6a7f9937fce975482",
+            "expected": {
+              "drift_100hz": 191
+            }
+          },
+          "bad": {
+            "input": "verify/fixtures/g1/drift_bad.json",
+            "sha256": "ccf89ad859305994aaf25aaae6b2ca38211984227da3b4dab1525ba0d3fbae68",
+            "expected": {
+              "drift_100hz": 382
+            }
+          },
+          "boundary": {
+            "input": "verify/fixtures/g1/drift_step.json",
+            "sha256": "c9b170ddbfacaa8e6d901e4649d38923503b3d73290ed57ba437170b2f2ba5c2",
+            "expected": {
+              "drift_100hz": 241
+            }
+          },
+          "missing": {
+            "input": "verify/fixtures/g1/drift_missing.json",
+            "sha256": "cd4a0041c32b9cc7f4a36d35eda688983a34df3786b6083d87f13d7c0b8f0529",
+            "expected": {
+              "refused": 1
+            },
+            "expected_valid": false
+          }
+        }
+      },
+      "SP-MODSTEP": {
+        "kind": "waveform",
+        "source": "sine waves of known frequency",
+        "cases": {
+          "good": {
+            "input": "verify/fixtures/g1/step_good.json",
+            "sha256": "3a62c236f52b7e42d0d5c8820904f52d4aab4aa0e62754c8293ac08981a18692",
+            "expected": {
+              "step_hz": 50000
+            }
+          },
+          "bad": {
+            "input": "verify/fixtures/g1/step_bad.json",
+            "sha256": "9e70f248d3e4bf871bf7146d879f79d1646e1dd135e38a7cec60479ec19b08f5",
+            "expected": {
+              "step_hz": 62700
+            }
+          },
+          "reference": {
+            "input": "verify/fixtures/g1/step_reference.json",
+            "sha256": "e555dc9df626bf8ca650ea949bd89a9c539c1619739d66656b4e72dcd91caca3",
+            "expected": {
+              "step_hz": 35700
+            }
+          },
+          "boundary": {
+            "input": "verify/fixtures/g1/step_boundary.json",
+            "sha256": "82bb459c7ada1a3105eb75a946f56e10c39721d578df566c0467490c218b4e16",
+            "expected": {
+              "step_hz": 60000
+            }
+          },
+          "missing": {
+            "input": "verify/fixtures/g1/step_missing.json",
+            "sha256": "bed2f338d859ddbb7be41240bcc70c8b0aeeca6b05d30b56d133ab69de8f47f9",
+            "expected": {
+              "refused": 1
+            },
+            "expected_valid": false
+          }
+        }
+      },
+      "SP-BAND": {
+        "kind": "waveform",
+        "source": "sine waves of known frequency",
+        "cases": {
+          "good": {
+            "input": "verify/fixtures/g1/band_good.json",
+            "sha256": "78b38edf97b4f87e93c2b4ba17bb1eefbc7e408a927fb13465bcee270d30d628",
+            "expected": {
+              "margin_khz": 25300
+            }
+          },
+          "bad": {
+            "input": "verify/fixtures/g1/band_bad.json",
+            "sha256": "db3a7cd47b7f84252485ca59d7e232dd181d619798554d92c3f9500c8f5e3e49",
+            "expected": {
+              "margin_khz": -45000
+            }
+          },
+          "reference": {
+            "input": "verify/fixtures/g1/band_reference.json",
+            "sha256": "d34bce0d94f898e248362602a43983aff78e18e6337c7079188edc12018adf0d",
+            "expected": {
+              "margin_khz": 39700
+            }
+          },
+          "boundary": {
+            "input": "verify/fixtures/g1/band_boundary.json",
+            "sha256": "21f25c24a9bff189f3d4744b0eae13cf77a09478fdcfb268c1d29a3bab56e618",
+            "expected": {
+              "margin_khz": 0
+            }
+          },
+          "missing": {
+            "input": "verify/fixtures/g1/band_missing.json",
+            "sha256": "83d48f50bd34c1628dad5b55f6bec9bc4e084e85ed8b0e6d7d67d1acecb79d30",
+            "expected": {
+              "refused": 1
+            },
+            "expected_valid": false
+          }
+        }
+      },
+      "SP-HOLDREF": {
+        "kind": "numeric",
+        "source": "list of capacitances written by hand",
+        "cases": {
+          "good": {
+            "input": "verify/fixtures/g1/hold_good.json",
+            "sha256": "d36dc5907a2da67a30ec0d79e0367472ca84b501dda5d099f95fbf01fb11ce3f",
+            "expected": {
+              "coupling_af": 7006
+            }
+          },
+          "bad": {
+            "input": "verify/fixtures/g1/hold_bad.json",
+            "sha256": "e94aa0dd6d290ad33d3fbb3c1af88189497181ba48dfe235b45a147ba530e136",
+            "expected": {
+              "coupling_af": 12500
+            }
+          },
+          "boundary": {
+            "input": "verify/fixtures/g1/hold_boundary.json",
+            "sha256": "d0160da5ea8465e0885374f7dadc2dbe3132627de7322941a09b797bf3177597",
+            "expected": {
+              "coupling_af": 10000
+            }
+          },
+          "missing": {
+            "input": "verify/fixtures/g1/hold_missing.json",
+            "sha256": "3da389e9e275fe372412ce016b45b95f94c10adeb1b51fad46716a0ca0759491",
+            "expected": {
+              "refused": 1
+            },
+            "expected_valid": false
+          },
+          "missing_ref": {
+            "input": "verify/fixtures/g1/hold_missing_ref.json",
+            "sha256": "ed845490c5a284dc05d44f9c0075795e41d9e08a3934eea6b828756f5bef8a5a",
+            "expected": {
+              "refused": 1
+            },
+            "expected_valid": false
+          }
+        }
+      },
+      "SP-STA": {
+        "kind": "digital",
+        "source": "LibreLane report, read by hand",
+        "cases": {
+          "good": {
+            "input": "verify/fixtures/g1/sta_good.json",
+            "sha256": "4758a98462b29872fb6b6367771dd425369c081132d102d6389fde97b790f816",
+            "expected": {
+              "setup_fast": 1816,
+              "hold_fast": 52,
+              "setup_typ": 1445,
+              "hold_typ": 153,
+              "setup_slow": 798,
+              "hold_slow": 338
+            }
+          },
+          "bad": {
+            "input": "verify/fixtures/g1/sta_bad.json",
+            "sha256": "8f39ed146ac9f6034581024e5e54495f2a266a9836bab6090bf052fee23bffe4",
+            "expected": {
+              "setup_fast": 1816,
+              "hold_fast": -11,
+              "setup_typ": 1445,
+              "hold_typ": 153,
+              "setup_slow": 798,
+              "hold_slow": 338
+            }
+          },
+          "wrong_clock": {
+            "input": "verify/fixtures/g1/sta_wrong_clock.json",
+            "sha256": "de71b153ddab9b95a0c69503be3c685b00460321891af4ab9daddfda5f38080a",
+            "expected": {
+              "refused": 1
+            },
+            "expected_valid": false
+          },
+          "not_a_count": {
+            "input": "verify/fixtures/g1/sta_not_a_count.json",
+            "sha256": "26a2eda97b50946e13900c146a5fcebecf9079717d61f24e026e1de84e365753",
+            "expected": {
+              "refused": 1
+            },
+            "expected_valid": false
+          }
+        }
+      }
+    },
+    "qualification_cmd": "verify/run_l1.py",
+    "obligations": [
+      {
+        "id": "OB-GATE-FRINGE",
+        "node": "I_top",
+        "check": "pex_post_sim",
+        "owner": "architect",
+        "source": "DEC-07, DEC-32; field test FRINGE-SILICON of 2026-12-30",
+        "summary": "The gate capacitance of the oscillator devices sets the band. The old reading of the PDK (edge capacitance per parallel device) lies 12 to 69 % above IHP's silicon data; the old sizes would have missed 2480 MHz by about 185 MHz.",
+        "criterion": "IHP's silicon data for fingers of 10 um x 0.13 um, NMOS and PMOS, at 0, 0.3, 0.6, 0.9 and 1.2 V lie within 15 % of the range between the two model limits of the checks, registered with their source.",
+        "evidence": "gate_fringe.json",
+        "scope": "cross-coupled pair and unit banks of the oscillator; SG13G2 silicon, same model file in SG13CMOS5L"
+      },
+      {
+        "id": "OB-COIL-MESH",
+        "node": "W_coil_lay",
+        "check": "gds_precheck",
+        "owner": "architect",
+        "source": "HG2 closure item HG2-COIL-LQ",
+        "summary": "L and Q of the coil come from one field solution with one mesh.",
+        "criterion": "A second solution of the same coil with cells of at most 3/4 of the size gives L within 2 % and Q within 10 %.",
+        "evidence": "coil_mesh.json",
+        "scope": "verify/coil_em.gds"
+      }
+    ],
+    "model_interpretations": [
+      {
+        "model": "sg13_lv_nmos and sg13_lv_pmos of the PDK, gate-edge capacitance cfrw and overlap of devices with many fingers",
+        "interpretation": "One device with all its fingers; NMOS overlap (pre_layout) 0.78 for the top of the band and 0.45 everywhere else, fitted to IHP's silicon data.",
+        "comparison": "Edge capacitance per parallel device: 12 to 69 % above silicon. Divider and tx/io stage keep that reading, which is the slower and leakier case for them.",
+        "scope": "oscillator band, supply and gate sensitivity",
+        "obligation_id": "OB-GATE-FRINGE"
+      }
+    ],
+    "inspection": {
+      "node": "I_top",
+      "schematic": "ttihp27a_ble.sch",
+      "gds": "top.gds",
+      "dependencies": [
+        "bias_sh.sch",
+        "bias_sh.sym",
+        "ble_core.sym",
+        "coil.sym",
+        "dev2.sym",
+        "dev3.sym",
+        "dev4.sym",
+        "dev6.sym",
+        "dev7.sym",
+        "div8_chain.sch",
+        "div8_chain.sym",
+        "lab_l.sym",
+        "lab_r.sym",
+        "port.sym",
+        "rf_core.sch",
+        "rf_core.sym",
+        "tailpair.sch",
+        "tailpair.sym",
+        "txio_stage.sch",
+        "txio_stage.sym"
+      ]
+    },
+    "probes": {
+      "functional": {
+        "input": "verify/fixtures/g1/probe_functional.json",
+        "sha256": "d2a81b3c3f848ed15b4b5110ca06c7bc969b4e56869c3611003d0db033728283",
+        "expected": {
+          "decoded": 1,
+          "wrong_bit_decoded": 0
+        }
+      },
+      "environment": {
+        "input": "verify/fixtures/g1/probe_environment.json",
+        "sha256": "e53739905994afcfe32fce89e07cb404c99b6bac8a70c96ffe26d05557f77ecc",
+        "expected": {
+          "pdk": 1,
+          "current_in_window": 1
+        }
+      },
+      "feasibility": {
+        "input": "verify/fixtures/g1/probe_feasibility.json",
+        "sha256": "17d21eac2f039ced11a37ff12426f0bdac6a56af7b110f993982cd5053290156",
+        "expected": {
+          "tank_ff": 2230
+        }
+      }
+    },
+    "distribution": {
+      "repository_id": 1516874209,
+      "signer_sha256": "7236d52ef415b11b5dd031654d5bac747573fff3c2deba3e43cceb7531126b2a",
+      "ledger_path_sha256": "0f3bb7486881e8e0b6425f13603782206b6a585b10eb38ac9753d0d8f6fe0175"
+    }
+  },
+  "signoff_plot_plan": {
+    "schema": "prism.plot-plan/v1",
+    "plots": [
+      {
+        "id": "P-DRIFT",
+        "block": "Bias and hold",
+        "title": "Frequency drift inside a packet",
+        "node": "W_bias_sch",
+        "check": "hold_drift",
+        "required": true,
+        "plot_type": "xy",
+        "metric": "Packet drift",
+        "unit": "kHz",
+        "x_axis": "Supply voltage (mV)",
+        "y_axis": "Packet drift (kHz)",
+        "x_range": [
+          1050,
+          1350
+        ],
+        "y_range": [
+          0,
+          40
+        ],
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_points": [
+          1080,
+          1320
+        ],
+        "conditions": [
+          "tt_m40",
+          "tt_85",
+          "ss_m40",
+          "ss_85",
+          "ff_m40",
+          "ff_85",
+          "sf_m40",
+          "sf_85",
+          "fs_m40",
+          "fs_85"
+        ],
+        "sweep_conditions": "five corners at -40 and 85 C, 1.08 and 1.32 V",
+        "direction": "max",
+        "limit": 34,
+        "spec_overlay": "at most 34 kHz"
+      },
+      {
+        "id": "P-STEP",
+        "block": "Oscillator",
+        "title": "Frequency step of one modulation line, finished tile",
+        "node": "I_top",
+        "check": "pex_post_sim",
+        "required": true,
+        "plot_type": "xy",
+        "metric": "Modulation step",
+        "unit": "kHz",
+        "x_axis": "Supply voltage (mV)",
+        "y_axis": "Modulation step (kHz)",
+        "x_range": [
+          1050,
+          1350
+        ],
+        "y_range": [
+          20,
+          65
+        ],
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_points": [
+          1080,
+          1320
+        ],
+        "conditions": [
+          "tt_m40",
+          "tt_85",
+          "ss_m40",
+          "ss_85",
+          "ff_m40",
+          "ff_85",
+          "sf_m40",
+          "sf_85",
+          "fs_m40",
+          "fs_85"
+        ],
+        "sweep_conditions": "five corners at -40 and 85 C, 1.08 and 1.32 V",
+        "direction": "max",
+        "limit": 60,
+        "spec_overlay": "at most 60 kHz (the lower limit of 23 kHz is checked by SP-MODSTEP)"
+      },
+      {
+        "id": "P-START",
+        "block": "Oscillator",
+        "title": "Start-up margin, finished tile",
+        "node": "I_top",
+        "check": "pex_post_sim",
+        "required": true,
+        "plot_type": "xy",
+        "metric": "Start-up margin",
+        "unit": "1",
+        "x_axis": "Temperature (C)",
+        "y_axis": "Start-up margin",
+        "x_range": [
+          -50,
+          95
+        ],
+        "y_range": [
+          "1.2",
+          "1.6"
+        ],
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_points": [
+          -40,
+          0,
+          85
+        ],
+        "conditions": [
+          "ss"
+        ],
+        "sweep_conditions": "slow corner, 1.08 V, -40, 0 and 85 C",
+        "direction": "min",
+        "limit": "1.3",
+        "spec_overlay": "at least 1.300"
+      },
+      {
+        "id": "P-BAND",
+        "block": "Oscillator",
+        "title": "Distance of the band edges from 2480 MHz, finished tile",
+        "node": "I_top",
+        "check": "pex_post_sim",
+        "required": true,
+        "plot_type": "xy",
+        "metric": "Band margin",
+        "unit": "MHz",
+        "x_axis": "Temperature (C)",
+        "y_axis": "Band margin (MHz)",
+        "x_range": [
+          -10,
+          95
+        ],
+        "y_range": [
+          -20,
+          250
+        ],
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "x_points": [
+          0,
+          85
+        ],
+        "conditions": [
+          "top",
+          "bottom"
+        ],
+        "sweep_conditions": "worst coil, capacitors and supply of each edge at 0 and 85 C",
+        "direction": "min",
+        "limit": 0,
+        "spec_overlay": "at least 0 MHz"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "ttihp27a-ble/sta/v1",
+ "comment": "Static timing after routing with extracted wires (OpenSTA in LibreLane). Belongs to exactly this netlist and layout; W_dig_lay.timing refuses any other.",
+ "tool": "LibreLane 3.0.14, step 51-openroad-stapostpnr",
+ "clocks_ns": {
+  "clk": 62.5,
+  "fdiv8": 2.759
+ },
+ "uncertainty_ns": {
+  "setup": 0.25,
+  "hold": 0.15
+ },
+ "sdc_sha256": "beb3b26edae86a960a20c350115750864c370e83c0b04e9c54513c9706f35028",
+ "gate_v_sha256": "26e5ae2db50abc1e2527688f11d3d77d5c837e1a4885fdb691b46fca7f0ca660",
+ "layout_gds_sha256": "70b4c8b362ba028dc86e2ef1b13039542af7ae08d6712af7fcfeb6491b51d8f4",
+ "corners": {
+  "nom_fast_1p32V_m40C": {
+   "setup_slack_ns": 1.8169,
+   "hold_slack_ns": 0.0526,
+   "setup_violations": 0,
+   "hold_violations": 0
+  },
+  "nom_slow_1p08V_125C": {
+   "setup_slack_ns": 0.7981,
+   "hold_slack_ns": 0.338,
+   "setup_violations": 0,
+   "hold_violations": 0
+  },
+  "nom_typ_1p20V_25C": {
+   "setup_slack_ns": 1.4457,
+   "hold_slack_ns": 0.1531,
+   "setup_violations": 0,
+   "hold_violations": 0
+  }
+ }
+}
