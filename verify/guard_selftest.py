@@ -6,6 +6,7 @@ from `verify/pdk_config.py`.
 """
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
 import subprocess
@@ -234,6 +235,90 @@ def geometry_selftest(wd: Path) -> str:
     return ""
 
 
+def records_selftest(wd: Path) -> str:
+    """Stored evidence and couplings: the real records pass, and each of them is refused after one wrong entry."""
+    import evidence
+    import run_top
+    import run_work as rw
+    ev = Path("verify/evidence")
+    table = json.loads((ev / "gate_fringe.json").read_text(encoding="utf-8"))
+    typo = copy.deepcopy(table)
+    typo["rows"][3]["measured_af_um"] += 10
+    for n, _ in evidence.MDM.values():
+        (wd / n).write_bytes((ev / n).read_bytes())               # not a copy with its mode: verify/ is read-only in the sandbox
+    ok = evidence.silicon_table_ok
+    if not ok(table, wd) or ok(typo, wd):
+        return "silicon_table"
+    n = evidence.MDM["pmos"][0]
+    (wd / n).write_bytes((wd / n).read_bytes() + b"\n")              # same numbers, not the same file
+    if ok(table, wd):
+        return "silicon_file_changed"
+    phases, real = json.loads((ev / "coil_phases.json").read_text(encoding="utf-8")), (rw.COIL_REAL_L, rw.COIL_REAL_Q)
+    if not evidence.coil_constants_ok(phases, rw.P0_COILS, real):
+        return "coil_constants"
+    for k in rw.P0_COILS:                                         # each of the four values 1 % too high, and each of the two factors
+        l_h, q = rw.P0_COILS[k]
+        if evidence.coil_constants_ok(phases, {**rw.P0_COILS, k: (1.01 * l_h, q)}, real) or evidence.coil_constants_ok(phases, {**rw.P0_COILS, k: (l_h, 1.01 * q)}, real):
+            return f"coil_constant_{k}"
+    if evidence.coil_constants_ok(phases, rw.P0_COILS, (1.01 * real[0], real[1])) or evidence.coil_constants_ok(phases, rw.P0_COILS, (real[0], 1.01 * real[1])):
+        return "coil_factor"
+    conn = json.loads(run_top.CONN.read_text(encoding="utf-8"))
+    must = json.loads(Path("governance/contract.json").read_text(encoding="utf-8"))["must"]
+    nets = sorted({"".join(c for c in n if c.isalnum() or c == "_").lower() for b, t in conn["nets"].items() if b not in ("dig", "coil") for n in t.values()} - {"vgnd"})
+    caps = {(n, "substrate"): 5.0 for n in nets} | {("substrate", "ua0"): 50.0, ("ua0", "substrate"): 50.0, ("ua1", "substrate"): 50.0, ("vtail", "cs"): 100.0, ("vtail", "vdpwr"): 5.0, ("vtail", "vb_ref"): 6.0, ("vtail", "ibias_div"): 0.5}
+
+    def tile(change: dict, lost: str = "") -> bool:
+        c = {k: v for k, v in caps.items() if lost not in k} | change
+        r, _ = run_top.coupling_checks(c, conn, must, 80.0)
+        return r["hold_coupling"]
+    if not tile({}):
+        return "coupling_good"
+    for name, change, lost in (("line_10x", {("vtail", "mt3"): 0.1}, ""), ("line_without_name", {("vtail", "a_1_2#"): 0.1}, "mt3"), ("supply_without_name", {("vtail", "a_1_2#"): 4.0}, "vdpwr"),
+                               ("quiet_line_without_name", {}, "ft7")):
+        if tile(change, lost):
+            return f"coupling_{name}"
+    evidence.VALUES.pop("SP-HOLDREF", None)
+    return ""
+
+
+def crossing_selftest() -> str:
+    """Five lines between two clocks on a small netlist: alike and with a second flip-flop they pass; every single deviation is refused."""
+    import run_work as rw
+    ff, gate, buf = (pdk_config.SELFTEST_PDK_NAMES[k] for k in ("std_dff", "std_and2", "std_buf"))
+
+    def net(gates: dict[int, str] | None = None, extra: str = "", lines: int = 5) -> str:
+        s = f"  {buf} b0 (.A(fdiv8), .X(ckf));\n  {ff} en (.CLK(clk), .D(run), .RESET_B(rst_n), .Q(go));\n"
+        for i in range(lines):
+            g = (gates or {}).get(i, f"  {gate} g{i} (.A(q{i}), .B(go), .X(d{i}));\n")
+            s += f"  {ff} a{i} (.CLK(ckf), .D(n{i}), .RESET_B(rst_n), .Q(q{i}));\n{g}  {ff} c{i} (.CLK(clk), .D(d{i}), .RESET_B(rst_n), .Q(s{i}));\n"
+            s += f"  {buf} h{i} (.A(s{i}), .X(w{i}));\n  {gate} k{i} (.A(w{i}), .B(go), .X(t{i}));\n  {ff} e{i} (.CLK(clk), .D(t{i}), .RESET_B(rst_n), .Q(y{i}));\n"
+        return s + extra
+    sta = {"gate_v_sha256": "g", "layout_gds_sha256": "l", "corners": {"one": {}}}
+    rec = {"schema": "ttihp27a-ble/cdc/v1", "gate_v_sha256": "g", "layout_gds_sha256": "l", "arrival_ps": {"one": {f"a{i}>c{i}": [600 + 10 * i, 660 + 10 * i] for i in range(5)}}}
+    skew = lambda text, r=rec: rw.crossing_skew_ps(r, sta, rw.clock_crossings(text))   # noqa: E731
+    if skew(net()) != 100:
+        return "crossing_good"
+    if skew(net(lines=4), {**rec, "arrival_ps": {"one": {k: v for k, v in rec["arrival_ps"]["one"].items() if k[1] != "4"}}}) is not None:
+        return "crossing_four_lines"
+    longer = f"  {gate} g2 (.A(z2), .B(go), .X(d2));\n  {buf} x2 (.A(q2), .X(z2));\n"
+    wrong = {"one_line_longer": net({2: longer}), "no_gate": net({2: "  assign d2 = q2;\n".replace("assign d2 = q2;", f"{buf} g2 (.A(q2), .X(d2));")}),
+             "same_bit_twice": net({2: f"  {buf} x2 (.A(q2), .X(z2));\n  {gate} g2 (.A(q2), .B(z2), .X(d2));\n"}), "other_pin": net({2: f"  {gate} g2 (.A(go), .B(q2), .X(d2));\n"}),
+             "two_bits_in_one": net({2: f"  {gate} g2 (.A(q2), .B(q3), .X(d2));\n"}), "sixth_line": net(extra=f"  {ff} w (.CLK(clk), .D(v), .RESET_B(rst_n), .Q(u));\n  {gate} wg (.A(q1), .B(go), .X(v));\n  {ff} w2 (.CLK(clk), .D(u), .RESET_B(rst_n), .Q(u2));\n"),
+             "used_before_second": net(extra=f"  {gate} early (.A(s1), .B(go), .X(k));\n"), "back_to_fast_clock": net(extra=f"  {ff} r (.CLK(ckf), .D(go), .RESET_B(rst_n), .Q(rr));\n")}
+    for name, text in wrong.items():
+        if skew(text) is not None:
+            return f"crossing_{name}"
+    return "" if skew(net(), {**rec, "gate_v_sha256": "x"}) is None else "crossing_other_layout"
+
+
+def noise_selftest() -> str:
+    r = subprocess.run([pdk_config.pdk_python_exe(), str(Path(__file__).resolve().parent / "drift.py"), "--selftest"], capture_output=True, text=True, timeout=120)
+    if r.returncode != 0:
+        return "noise:" + (r.stderr.strip().splitlines() or ["?"])[-1][:120]
+    bad = json.loads(r.stdout)["bad"]
+    return f"noise:{bad}" if bad else ""
+
+
 def run_guard_selftest() -> tuple[bool, int, str]:
     """Execute all SPICE allow-list self-test cases; return (all_passed, num_cases, blocker_msg)."""
     cases = _build_cases()
@@ -249,12 +334,12 @@ def run_guard_selftest() -> tuple[bool, int, str]:
                 return False, len(cases), f"failed_guard_selftest:{cid}:not_lower_case"
             if got_ok != exp_ok:
                 return False, len(cases), f"failed_guard_selftest:{cid}:{reason or 'accepted'}"
-        if bad := capacitor_selftest() or geometry_selftest(wd):
+        if bad := capacitor_selftest() or geometry_selftest(wd) or records_selftest(wd) or crossing_selftest() or noise_selftest():
             return False, len(cases), f"failed_guard_selftest:{bad}"
     ref = Path("verify/tb/ch39_codes.txt").read_text(encoding="utf-8").split()
     if bad := packet.selftest([int(x) for x in ref]) or ledger.mode_selftest():
         return False, len(cases), f"failed_guard_selftest:{bad}"
-    return True, len(cases) + 6, ""
+    return True, len(cases) + 9, ""
 
 
 def main() -> None:

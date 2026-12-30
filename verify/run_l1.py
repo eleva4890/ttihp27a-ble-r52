@@ -117,7 +117,14 @@ def _probe_pdk_drc_lvs(td: Path, pdk: Path | None) -> tuple[bool, bool, str]:
         f"out = pya.Layout(); out.dbu = ly.dbu\n"
         f"dst = out.create_cell({cell_name!r})\n"
         f"dst.copy_tree(src)\n"
-        f"out.write({str(ref_gds)!r})\n",
+        f"out.write({str(ref_gds)!r})\n"
+        # the same cell with its input and output label exchanged: a pin name on the wrong line (H2-05)
+        f"n = 0\n"
+        f"for li in out.layer_indexes():\n"
+        f"    for s in [s for s in dst.shapes(li).each() if s.is_text() and s.text.string in ('A', 'Y')]:\n"
+        f"        s.text = pya.Text('Y' if s.text.string == 'A' else 'A', s.text.trans); n += 1\n"
+        f"assert n == 2\n"
+        f"out.write({str(td / 'l1_labels.gds')!r})\n",
         encoding="utf-8",
     )
     r_ext = subprocess.run([kl_exe, "-zz", "-b", "-r", str(ext_py)], cwd=td, capture_output=True, text=True, timeout=30)
@@ -142,9 +149,9 @@ def _probe_pdk_drc_lvs(td: Path, pdk: Path | None) -> tuple[bool, bool, str]:
     sp_sub = pdk_config.stdcell_spice_subckts(pdk, (cell_name,))
     cdl_good = td / "l1_good.cdl"
     cdl_good.write_text(pdk_config.ngspice_to_lvs_cdl(sp_sub), encoding="utf-8")
-    def lvs_matches(cdl: Path, name: str) -> bool:
+    def lvs_matches(cdl: Path, name: str, gds: Path = ref_gds) -> bool:
         r = subprocess.run(
-            [py_exe, str(pdk_config.lvs_runner_path(pdk)), "--layout", str(ref_gds),
+            [py_exe, str(pdk_config.lvs_runner_path(pdk)), "--layout", str(gds),
              "--topcell", cell_name, "--netlist", str(cdl), "--run_dir", str(td / name)],
             cwd=td, env=env, capture_output=True, text=True, timeout=90,
         )
@@ -152,23 +159,25 @@ def _probe_pdk_drc_lvs(td: Path, pdk: Path | None) -> tuple[bool, bool, str]:
         # "no result at all" must not count as a detected mismatch
         ran = any((td / name).rglob("*.lvsdb"))
         same = r.returncode == 0 and ("congratulations" in log or "comparison mode: pass" in log) and "netlists don't match" not in log
-        return same if ran else name == "pdk_lvs_bad"             # each of the three jobs fails when nothing was compared
+        return same if ran else name in ("pdk_lvs_bad", "pdk_lvs_labels")             # each of the three jobs fails when nothing was compared
 
     # The same cell with the two supplies exchanged inside (pins unchanged) has to be rejected.
     good_text = cdl_good.read_text(encoding="utf-8")
     cdl_bad = td / "l1_bad.cdl"
     cdl_bad.write_text(swap_supplies(good_text), encoding="utf-8")
     # Sample for the controls of PRISM (verify/fixtures/L1): a netlist that is compared with the same layout.  Absent in the chip itself.
-    jobs = [(cdl_good, "pdk_lvs_good"), (cdl_bad, "pdk_lvs_bad")]
+    jobs = [(cdl_good, "pdk_lvs_good"), (cdl_bad, "pdk_lvs_bad"), (cdl_good, "pdk_lvs_labels", td / "l1_labels.gds")]
     if L1_SAMPLE.is_file():
         jobs.append((L1_SAMPLE.resolve(), "pdk_lvs_sample"))
-    with ThreadPoolExecutor(max_workers=3) as ex:
+    with ThreadPoolExecutor(max_workers=4) as ex:
         res = list(ex.map(lambda j: lvs_matches(*j), jobs))
     if not res[0]:
         return True, False, "failed_tool:pdk_lvs_match"
     if res[1]:
         return True, False, "failed_tool:pdk_lvs_accepts_wrong_netlist"
-    if len(res) > 2 and not res[2]:
+    if res[2]:
+        return True, False, "failed_tool:pdk_lvs_accepts_exchanged_labels"
+    if len(res) > 3 and not res[3]:
         return True, False, "failed_sample:pdk_lvs"
 
     return True, True, ""

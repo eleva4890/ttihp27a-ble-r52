@@ -1,0 +1,80 @@
+{
+ "schema": "ttihp27a-ble/cdc/v1",
+ "comment": "Arrival times in ps (earliest, latest) of the five lines from the divided clock to the 16 MHz clock, from the delay files of the analysis in sta_dig_lay.json. Belongs to exactly this netlist and layout.",
+ "tool": "SDF of LibreLane 3.0.14, step 51-openroad-stapostpnr; read by studies/cdc/arrivals.py",
+ "sdf_sha256": {
+  "nom_fast_1p32V_m40C.sdf": "25c228c73c698a0ca9d287fc0cac52bffc3dc7723f29417931a4980f95bf3934",
+  "nom_typ_1p20V_25C.sdf": "2dd65bba848092a7c2134f768cf65c6133fbb4988fb4c033c3210a724638c0e0",
+  "nom_slow_1p08V_125C.sdf": "000707a7622b008148612aee0ae91c6c9df27508e0ce73e90a045599d29f67d2"
+ },
+ "gate_v_sha256": "26e5ae2db50abc1e2527688f11d3d77d5c837e1a4885fdb691b46fca7f0ca660",
+ "layout_gds_sha256": "70b4c8b362ba028dc86e2ef1b13039542af7ae08d6712af7fcfeb6491b51d8f4",
+ "arrival_ps": {
+  "nom_fast_1p32V_m40C": {
+   "_3431_>_3341_": [
+    265,
+    287
+   ],
+   "_3432_>_3342_": [
+    267,
+    289
+   ],
+   "_3433_>_3343_": [
+    269,
+    292
+   ],
+   "_3434_>_3344_": [
+    293,
+    320
+   ],
+   "_3439_>_3345_": [
+    302,
+    337
+   ]
+  },
+  "nom_typ_1p20V_25C": {
+   "_3431_>_3341_": [
+    390,
+    426
+   ],
+   "_3432_>_3342_": [
+    394,
+    430
+   ],
+   "_3433_>_3343_": [
+    396,
+    432
+   ],
+   "_3434_>_3344_": [
+    432,
+    477
+   ],
+   "_3439_>_3345_": [
+    448,
+    505
+   ]
+  },
+  "nom_slow_1p08V_125C": {
+   "_3431_>_3341_": [
+    619,
+    669
+   ],
+   "_3432_>_3342_": [
+    626,
+    676
+   ],
+   "_3433_>_3343_": [
+    628,
+    679
+   ],
+   "_3434_>_3344_": [
+    687,
+    750
+   ],
+   "_3439_>_3345_": [
+    714,
+    791
+   ]
+  }
+ }
+}

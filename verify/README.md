@@ -17,3 +17,8 @@ modify anything under `verify/` or `governance/`.
 Replace the placeholder logic in `run_l1.py` / `run_work.py` with calls to your
 pinned EDA environment (e.g. `ngspice`, `Yosys`, `Icarus Verilog`, `Magic`, `KLayout`, `Netgen`)
 using your target PDK (SKY130A, IHP SG13G2, GF180MCU, etc.). PRISM itself requires zero changes.
+
+## Third-Party Data
+
+`evidence/SG13_nmos_Cgds1_S350B_11.mdm` and `evidence/SG13_pmos_Cgds1_S351B_11.mdm` are unchanged measurement files of
+[IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK) (`ihp-sg13g2/libs.doc/meas/MOS`, IHP GmbH, Apache License 2.0). Only the file names are shorter.

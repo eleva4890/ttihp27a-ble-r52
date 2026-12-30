@@ -60,6 +60,38 @@ def evaluate(cases: list[dict], records: int, seed: int) -> list[dict]:
     return out
 
 
+def reference_khz(white: float, pair_rms_hz: float, ramp_khz: float, packets: int = 60000, seed: int = 3) -> float:
+    """The same 99.9 % drift by another way: no noise record and no Fourier transform.  The covariance of the 208 bit means follows from the spectrum
+    (white: Hz^2/Hz, one-sided; 1/f: rms of the difference of two 10 us means 208 us apart); packets are drawn from it directly."""
+    g = np.logspace(-0.5, 7, 20000)
+    dg = np.gradient(g)
+    a = pair_rms_hz**2 / float(np.sum(4 * np.sin(np.pi * g * T_PKT) ** 2 * np.sinc(g * T_AV) ** 2 / g * dg))
+    d = np.array([float(np.sum(a / g * np.sinc(g * 1e-6) ** 2 * 2 * (1 - np.cos(2 * np.pi * g * k * 1e-6)) * dg)) for k in range(208)])
+    k = np.abs(np.subtract.outer(np.arange(208), np.arange(208)))
+    one_f = 0.5 * (d[:, None] + d[None, :] - d[k])[1:, 1:]                       # relative to bit 0
+    rng = np.random.default_rng(seed)
+    x = np.zeros((packets, 208))
+    x[:, 1:] = rng.normal(size=(packets, 207)) @ np.linalg.cholesky(one_f + 1e-6 * (np.trace(one_f) / 207 + 1.0) * np.eye(207)).T
+    x += rng.normal(size=(packets, 208)) * math.sqrt(white / (2 * 1e-6))         # mean over 1 us of white noise
+    y = x / 1e3 + (np.arange(208) + 0.5) / 208 * ramp_khz
+    return float(np.quantile(np.abs(y[:, 40:200].reshape(packets, 16, 10).mean(2) - y[:, :8].mean(1)[:, None]).max(1), 0.999))
+
+
+def selftest() -> str:
+    """Noise of known size through evaluate(), against reference_khz(); and the same with 1.5 times the noise power, which has to be noticed (review 3, H2-12)."""
+    f = list(np.logspace(0, 6.5, 50))
+    known = (("white", 125.0, 1.0, 0.0), ("one_over_f", 1e-9, 2829.0, 5.0))
+    got = evaluate([dict(f_hz=f, tail_hz2_per_hz=[w * p] * 50, pair_rms_hz=r * math.sqrt(p), ramp_khz=ramp, step_khz=0.0) for _, w, r, ramp in known for p in (1.0, 1.5)], 24, 5)
+    for i, (name, w, r, ramp) in enumerate(known):
+        want = reference_khz(w, r, ramp)
+        if abs(got[2 * i]["drift_khz"] / want - 1.0) > 0.03 or abs(got[2 * i + 1]["drift_khz"] / want - 1.0) < 0.06:
+            return f"{name}:{got[2 * i]['drift_khz']:.2f}:{got[2 * i + 1]['drift_khz']:.2f}:{want:.2f}"
+    return ""
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--selftest"]:
+        print(json.dumps({"bad": selftest()}))
+        raise SystemExit(0)
     q = json.load(sys.stdin)
     print(json.dumps(evaluate(q["cases"], int(q.get("records", 60)), int(q.get("seed", 20261227)))))

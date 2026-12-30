@@ -2908,6 +2908,7 @@ GATE_SCENARIOS = ((0, ()), (1, ()), (2, ()), (3, ("+F0=2.2e9",)), (4, ()))
 AIR_SCENARIOS = {0: (39, "nominal"), 2: (37, "mod_unit_khz_min"), 4: (38, "mod_unit_khz_max")}
 GATE_LINES = 97
 DIG_STA_EVIDENCE = Path("verify/evidence/sta_dig_lay.json")
+DIG_CDC_EVIDENCE = Path("verify/evidence/cdc_dig_lay.json")      # arrival times of the lines between the two clocks, from the delay files of the same run
 DIG_SDC = Path("verify/evidence/ble_core.sdc")                   # the constraints of that analysis, original file
 
 
@@ -2997,6 +2998,76 @@ def _sdc_as_recorded(ev: dict) -> bool:
     return sha256(raw).hexdigest() == ev["sdc_sha256"] and clocks == ev["clocks_ns"] and margins == ev["uncertainty_ns"]
 
 
+def clock_crossings(netlist: str) -> list[tuple[str, str, str]] | None:
+    """Data paths between the two clocks of the mapped core: (source flip-flop, kind of path, capturing flip-flop).  None if one of them is not safe.
+
+    The counter value crosses as Gray code, one bit per count.  That holds only if the bits arrive together: every line has to be a flip-flop of the divided clock, one
+    gate and a flip-flop of the 16 MHz clock, all lines alike, and the captured bit may go to nothing but a second flip-flop (review 3, H2-11)."""
+    cells = {m[2].strip(): (m[1], {k: v.strip() for k, v in re.findall(r"\.(\w+)\s*\(\s*([^()]*?)\s*\)", m[3])})
+             for m in re.finditer(r"^\s*(sg13\w+)\s+(\\\S+\s|\w+)\s*\((.*?)\);", netlist, re.M | re.S)}
+    outs = ("Q", "Q_N", "X", "Y")
+    driver = {p[k]: n for n, (_, p) in cells.items() for k in outs if k in p}
+    loads: dict[str, list[tuple[str, str]]] = {}
+    for n, (_, p) in cells.items():
+        for k, v in p.items():
+            if k not in outs:
+                loads.setdefault(v, []).append((n, k))
+    is_ff = lambda n: "CLK" in cells[n][1] and "D" in cells[n][1]   # noqa: E731
+
+    def clock(net: str) -> str:
+        for _ in range(20):
+            if net not in driver or "A" not in cells[driver[net]][1]:
+                return net
+            net = cells[driver[net]][1]["A"]
+        return "?"
+    dom = {n: clock(p["CLK"]) for n, (_, p) in cells.items() if is_ff(n)}
+    if set(dom.values()) != {"clk", "fdiv8"}:
+        return None
+
+    def sources(net: str, seen: set[str]) -> set[str]:
+        if net in seen or net not in driver:
+            return set()
+        seen.add(net)
+        n = driver[net]
+        return {n} if is_ff(n) else set().union(*(sources(v, seen) for k, v in cells[n][1].items() if k not in outs))
+    found = []
+    for ff in dom:
+        net = cells[ff][1]["D"]
+        src = {s for s in sources(net, set()) if dom[s] != dom[ff]}
+        if not src:
+            continue
+        gate = driver[net]
+        pins = {k: v for k, v in cells[gate][1].items() if k not in outs}
+        direct = [k for k, v in pins.items() if driver.get(v) in src]
+        rest = set().union(set(), *(sources(v, set()) for k, v in pins.items() if k not in direct))
+        if is_ff(gate) or len(src) != 1 or len(direct) != 1 or rest & src or dom[ff] != "clk":
+            return None
+        out, second = cells[ff][1].get("Q", ""), ""
+        for _ in range(6):                                        # through hold buffers and the gate of the enable, without a branch, to the second flip-flop
+            if len(loads.get(out, [])) != 1:
+                return None
+            second, pin = loads[out][0]
+            if is_ff(second):
+                break
+            out = next(v for k, v in cells[second][1].items() if k in outs)
+        if not is_ff(second) or pin != "D" or dom[second] != "clk":
+            return None
+        s = src.pop()
+        found.append((s, f"{cells[s][0]}/{cells[gate][0]}.{direct[0]}/{cells[ff][0]}", ff))
+    return sorted(found)
+
+
+def crossing_skew_ps(ev: dict, sta: dict, lines: list[tuple[str, str, str]] | None) -> int | None:
+    """Largest difference of the arrival times of the crossing lines, earliest of all against latest of all, in the worst corner.  None: the record does not fit."""
+    if not lines or len(lines) != 5 or len({kind for _, kind, _ in lines}) != 1 or ev["schema"] != "ttihp27a-ble/cdc/v1":
+        return None
+    if any(ev[k] != sta[k] for k in ("gate_v_sha256", "layout_gds_sha256")) or set(ev["arrival_ps"]) != set(sta["corners"]):
+        return None
+    if any(set(t) != {f"{a}>{b}" for a, _, b in lines} or any(type(x) is not int or x <= 0 for v in t.values() for x in v) for t in ev["arrival_ps"].values()):
+        return None
+    return max(max(v[1] for v in t.values()) - min(v[0] for v in t.values()) for t in ev["arrival_ps"].values())
+
+
 def _dig_timing(gate_v: Path, gds: Path) -> tuple[bool, dict[str, int]]:
     """Setup and hold of the placed and routed core (review finding 15).
 
@@ -3007,14 +3078,17 @@ def _dig_timing(gate_v: Path, gds: Path) -> tuple[bool, dict[str, int]]:
         ev = json.loads(DIG_STA_EVIDENCE.read_text(encoding="utf-8"))
         same = ev["schema"] == "ttihp27a-ble/sta/v1" and ev["gate_v_sha256"] == sha256(gate_v.read_bytes()).hexdigest() and ev["layout_gds_sha256"] == sha256(gds.read_bytes()).hexdigest() and _sdc_as_recorded(ev)
         slack = calc.sta_slack_ps(ev)
-    except (OSError, KeyError, TypeError, ValueError):
+        skew = crossing_skew_ps(json.loads(DIG_CDC_EVIDENCE.read_text(encoding="utf-8")), ev, clock_crossings(gate_v.read_text(encoding="utf-8")))
+        room = int(1000.0 * (ev["clocks_ns"]["fdiv8"] - ev["uncertainty_ns"]["setup"]))       # one count of the divided clock
+    except (OSError, KeyError, TypeError, ValueError, RecursionError):
         return False, met
-    if not same or slack is None:
+    if not same or slack is None or skew is None:
         return False, met
     evidence.VALUES["SP-STA"] = slack
     setup, hold = ([v for k, v in slack.items() if k.startswith(kind)] for kind in ("setup", "hold"))
-    met = {"timing_evidence_match": 1, "setup_slack_min_ps": min(setup), "hold_slack_min_ps": min(hold), "timing_corners": len(setup)}
-    return min(setup) >= 0 and min(hold) >= 0, met
+    met = {"timing_evidence_match": 1, "setup_slack_min_ps": min(setup), "hold_slack_min_ps": min(hold), "timing_corners": len(setup),
+           "crossing_skew_ps": skew, "crossing_skew_limit_ps": room}
+    return min(setup) >= 0 and min(hold) >= 0 and skew <= room, met
 
 
 def _eval_layout_work(

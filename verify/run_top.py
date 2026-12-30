@@ -163,6 +163,14 @@ def coupling_checks(caps: dict[tuple[str, str], float], conn: dict, must: dict, 
         met[f"{pin}_isolation_db"] = int(math.floor(iso))
         met[f"ua2_{pin}_coupling_af"] = int(round(1000.0 * v("ua2", pin)))
         iso_ok = iso_ok and total > 0.0 and iso >= float(txio["switch_iso_db_min"])
+    # Every net of an analog block has to be found by its name.  A modulation line without its label counted as "other" and passed with 4 fF instead of 0.01 fF
+    # (review 4, H2-13).  The names are changed here exactly as _magic_net_caps changes them.
+    plain = lambda s: re.sub(r"_uq\d+$", "", re.sub(r"_\d+$", "", re.sub(r"\W", "", s))).lower()   # noqa: E731
+    found = {a for a, _ in caps} | ({"vgnd"} if any(a == "substrate" for a, _ in caps) else set())        # ground is the substrate: one net in the extraction, under that name
+    lost = sorted({plain(n) for b, t in conn["nets"].items() if b not in ("dig", "coil") for n in t.values()} - found)
+    met["tile_nets_not_found"] = len(lost)
+    if lost:
+        print(f"run_top: nets without a name in the extraction: {lost[:12]}", file=sys.stderr)
     # Every other net, with or without a name (all lines of the digital core, the clock, the pins, inner nodes); static ones are listed apart
     quiet = {"vtail", "cs", "vdpwr", "vgnd", "substrate", "vb_ref", "ibias_div"}
     others = {b: c for (a, b), c in caps.items() if a == "vtail" and b not in quiet}
@@ -176,7 +184,7 @@ def coupling_checks(caps: dict[tuple[str, str], float], conn: dict, must: dict, 
     got = {"cs": v("vtail", "cs"), "vdd": v("vtail", "vdpwr"), "switching": max(others.values(), default=0.0)}
     met |= {f"tile_hold_couple_{k}_ff": int(math.ceil(c - 1e-9)) for k, c in got.items()} | {"tile_hold_couple_vb_ref_ff": int(math.ceil(v("vtail", "vb_ref") - 1e-9))}
     lim = {"cs": bias["hold_couple_cs_ff_max"], "vdd": bias["hold_couple_vdd_ff_max"], "switching": bias["hold_couple_ctrl_ff_max"]}
-    hold_ok = got["cs"] > 0.0 and all(met[f"tile_hold_couple_{k}_ff"] <= int(m) for k, m in lim.items())
+    hold_ok = not lost and got["cs"] > 0.0 and all(met[f"tile_hold_couple_{k}_ff"] <= int(m) for k, m in lim.items())
     hold_ok = hold_ok and met["tile_hold_couple_mod_line_af"] <= HOLD_MOD_LINE_AF_MAX and met["tile_hold_couple_mod_sum_af"] <= HOLD_MOD_SUM_AF_MAX
     met["tile_hold_couple_other_sum_ff"] = int(math.ceil(sum(others.values()) - 1e-9))
     hold_ok = hold_ok and met["tile_hold_couple_other_sum_ff"] <= HOLD_OTHER_SUM_FF_MAX and met["tile_hold_couple_digital_sum_af"] <= HOLD_DIGITAL_SUM_AF_MAX

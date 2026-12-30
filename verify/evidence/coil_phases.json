@@ -1,0 +1,167 @@
+{
+ "schema": "ttihp27a-ble/coil-phases/v1",
+ "coil_sha256": "0e59395d608b0772385da5e1e09c266f5114733c12fd7099f1d4608549965a97",
+ "tool": "PEEC of the drawn coil under the power grid of the shuttle at 2.48 GHz and 27 C, 3 grids x 8 positions of the stripes (studies/coil9)",
+ "this_coil": {
+  "trace_um": 9.0,
+  "em_l": 1.8465,
+  "em_q": 4.609,
+  "wire_l": 1.8331,
+  "wire_q": 4.955
+ },
+ "first_coil": {
+  "trace_um": 12.0,
+  "em_l": 1.614,
+  "em_q": 5.33,
+  "wire_l": 1.6084,
+  "wire_q": 5.694,
+  "factor_l": 0.992,
+  "factor_q": 1.05
+ },
+ "rows": [
+  {
+   "mode": "ladder_net",
+   "phase": -19.57,
+   "L_nH": 1.5361,
+   "Q": 2.662
+  },
+  {
+   "mode": "ladder_net",
+   "phase": -9.57,
+   "L_nH": 1.5418,
+   "Q": 2.71
+  },
+  {
+   "mode": "ladder_net",
+   "phase": 0.43,
+   "L_nH": 1.5458,
+   "Q": 2.717
+  },
+  {
+   "mode": "ladder_net",
+   "phase": 10.43,
+   "L_nH": 1.5727,
+   "Q": 2.746
+  },
+  {
+   "mode": "ladder_net",
+   "phase": 20.43,
+   "L_nH": 1.6105,
+   "Q": 2.85
+  },
+  {
+   "mode": "ladder_net",
+   "phase": 30.43,
+   "L_nH": 1.6362,
+   "Q": 2.986
+  },
+  {
+   "mode": "ladder_net",
+   "phase": 40.43,
+   "L_nH": 1.6029,
+   "Q": 2.81
+  },
+  {
+   "mode": "ladder_net",
+   "phase": 50.43,
+   "L_nH": 1.5704,
+   "Q": 2.738
+  },
+  {
+   "mode": "ladder_all",
+   "phase": -19.57,
+   "L_nH": 1.5907,
+   "Q": 2.578
+  },
+  {
+   "mode": "ladder_all",
+   "phase": -9.57,
+   "L_nH": 1.597,
+   "Q": 2.617
+  },
+  {
+   "mode": "ladder_all",
+   "phase": 0.43,
+   "L_nH": 1.6005,
+   "Q": 2.627
+  },
+  {
+   "mode": "ladder_all",
+   "phase": 10.43,
+   "L_nH": 1.6182,
+   "Q": 2.659
+  },
+  {
+   "mode": "ladder_all",
+   "phase": 20.43,
+   "L_nH": 1.6578,
+   "Q": 2.777
+  },
+  {
+   "mode": "ladder_all",
+   "phase": 30.43,
+   "L_nH": 1.6847,
+   "Q": 2.916
+  },
+  {
+   "mode": "ladder_all",
+   "phase": 40.43,
+   "L_nH": 1.6528,
+   "Q": 2.743
+  },
+  {
+   "mode": "ladder_all",
+   "phase": 50.43,
+   "L_nH": 1.6155,
+   "Q": 2.646
+  },
+  {
+   "mode": "ring_mid",
+   "phase": -19.57,
+   "L_nH": 1.7357,
+   "Q": 3.376
+  },
+  {
+   "mode": "ring_mid",
+   "phase": -9.57,
+   "L_nH": 1.7396,
+   "Q": 3.401
+  },
+  {
+   "mode": "ring_mid",
+   "phase": 0.43,
+   "L_nH": 1.7441,
+   "Q": 3.43
+  },
+  {
+   "mode": "ring_mid",
+   "phase": 10.43,
+   "L_nH": 1.7575,
+   "Q": 3.459
+  },
+  {
+   "mode": "ring_mid",
+   "phase": 20.43,
+   "L_nH": 1.7632,
+   "Q": 3.456
+  },
+  {
+   "mode": "ring_mid",
+   "phase": 30.43,
+   "L_nH": 1.7729,
+   "Q": 3.538
+  },
+  {
+   "mode": "ring_mid",
+   "phase": 40.43,
+   "L_nH": 1.7532,
+   "Q": 3.396
+  },
+  {
+   "mode": "ring_mid",
+   "phase": 50.43,
+   "L_nH": 1.7568,
+   "Q": 3.463
+  }
+ ]
+}

@@ -9,6 +9,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 
 import calc
 
@@ -69,21 +70,69 @@ def _closure(item: dict) -> tuple[str, bytes]:
     return ("Pass" if ok else "Fail"), raw
 
 
+MDM = {"nmos": ("SG13_nmos_Cgds1_S350B_11.mdm", 1), "pmos": ("SG13_pmos_Cgds1_S351B_11.mdm", -1)}      # IHP-Open-PDK (Apache-2.0), unchanged
+
+
+def silicon_af_um(raw: bytes, sign: int) -> dict[int, int]:
+    """Gate capacitance in aF per um of width at 0 to 1.2 V, straight from IHP's measurement file: device size from its header, then lines of voltage and farad."""
+    text = raw.decode("utf-8")
+    width_um = 1e3 * float(re.search(r'(?m)^\s*MAIN\.W "([\d.]+)m"', text)[1]) * float(re.search(r'(?m)^\s*MAIN\.M "(\d+)"', text)[1])
+    cap = {round(1000.0 * sign * float(v)): float(c) for v, c in re.findall(r"(?m)^\s+(-?[\d.]+)\s+([\d.eE+-]+)\s*$", text.split("BEGIN_DB")[1])}
+    return {v: round(1e18 * cap[v] / width_um) for v in (0, 300, 600, 900, 1200)}
+
+
+def silicon_table_ok(d: dict, folder: Path = Path("verify/evidence")) -> bool:
+    """The table of the obligation says what the original files say (review 3, H2-10: it used to be believed as typed)."""
+    for dev, (name, sign) in MDM.items():
+        raw = (folder / name).read_bytes()
+        if sha256(raw).hexdigest() != d["files"][name] or silicon_af_um(raw, sign) != {r["vg_mv"]: r["measured_af_um"] for r in d["rows"] if r["device"] == dev}:
+            return False
+    return True
+
+
+def coil_constants_ok(d: dict, coils: dict[str, tuple[float, float]], real: tuple[float, float]) -> bool:
+    """The coil values of the oscillator checks are the extremes of the recorded calculations for exactly the frozen coil (review 3, H2-09).
+
+    fp_lo / fp_hi / fp_ring: lowest L of all, highest L with the looped grid, highest L with the grid closed only at the core ring, each with its own Q.
+    fp_lqmin: L of the looped grid with the Q that gives the lowest L*Q of all cases."""
+    if d["schema"] != "ttihp27a-ble/coil-phases/v1" or d["coil_sha256"] != sha256(Path("verify/coil_em.gds").read_bytes()).hexdigest():
+        return False
+    mode = {m: [r for r in d["rows"] if r["mode"] == m] for m in ("ladder_net", "ladder_all", "ring_mid")}
+    if any(len({r["phase"] for r in rows}) != 8 for rows in mode.values()) or len(d["rows"]) != 24:
+        return False
+    low, high, ring = min(d["rows"], key=lambda r: r["L_nH"]), max(mode["ladder_all"], key=lambda r: r["L_nH"]), max(d["rows"], key=lambda r: r["L_nH"])
+    want = {"fp_lo": (low["L_nH"], low["Q"]), "fp_hi": (high["L_nH"], high["Q"]), "fp_ring": (ring["L_nH"], ring["Q"])}
+    near = lambda a, b, tol: abs(a - b) <= tol   # noqa: E731
+    if set(coils) != {*want, "fp_lqmin"} or not all(near(1e9 * coils[k][0], l_nh, 6e-4) and near(coils[k][1], q, 1.1e-3) for k, (l_nh, q) in want.items()):
+        return False
+    l_min, lq_min = min(r["L_nH"] for r in mode["ladder_all"]), min(r["L_nH"] * r["Q"] for r in d["rows"])
+    l_nh, q = 1e9 * coils["fp_lqmin"][0], coils["fp_lqmin"][1]
+    if not near(l_nh, l_min, 6e-4) or not near(l_nh * q, lq_min, 2e-3):
+        return False
+    # field simulation over wire model, relative to the same ratio of the first coil, whose factors came from the full comparison
+    a, b = d["this_coil"], d["first_coil"]
+    f_l, f_q = (b["factor_" + k] * (a["em_" + k] / a["wire_" + k]) / (b["em_" + k] / b["wire_" + k]) for k in ("l", "q"))
+    return near(real[0], f_l, 6e-4) and near(real[1], f_q, 1.1e-3)
+
+
 def _fringe_closed(d: dict) -> bool:
     """The gate capacitance that the oscillator checks use agrees with silicon: every measured value within 15 % of the range between the two model limits."""
     import run_work as rw
     want = {(dev, v) for dev in ("nmos", "pmos") for v in (0, 300, 600, 900, 1200)}
     near = all(0.85 * r["small_af_um"] <= r["measured_af_um"] <= 1.15 * r["large_af_um"] and 0 < r["small_af_um"] <= r["large_af_um"] for r in d["rows"])
     return d["schema"] == "ttihp27a-ble/gate-fringe/v2" and d["status"] == "confirmed" and d["source"] == "silicon_measurement" and len(d["reference"].strip()) >= 20 \
-        and d["nmos_overlap"] == rw.PAIR_NMOS_OVERLAP and len(d["rows"]) == len(want) and {(r["device"], r["vg_mv"]) for r in d["rows"]} == want and near
+        and d["nmos_overlap"] == rw.PAIR_NMOS_OVERLAP and len(d["rows"]) == len(want) and {(r["device"], r["vg_mv"]) for r in d["rows"]} == want and near and silicon_table_ok(d)
 
 
 def _coil_closed(d: dict) -> bool:
-    """A second field solution with a finer mesh of exactly the frozen coil: L within 2 %, Q within 10 %."""
+    """A second field solution with a finer mesh of exactly the frozen coil: L within 2 %, Q within 10 %; and the constants of the checks belong to it."""
+    import run_work as rw
+    phases = json.loads(Path("verify/evidence/coil_phases.json").read_text(encoding="utf-8"))
     coil = sha256(Path("verify/coil_em.gds").read_bytes()).hexdigest()
     a, b = d["reference"], d["finer"]
     return d["schema"] == "ttihp27a-ble/coil-mesh/v1" and d["coil_sha256"] == coil and b["cell_nm"] <= 0.75 * a["cell_nm"] \
-        and abs(b["l_ph"] / a["l_ph"] - 1.0) <= 0.02 and abs(b["q_milli"] / a["q_milli"] - 1.0) <= 0.10
+        and abs(b["l_ph"] / a["l_ph"] - 1.0) <= 0.02 and abs(b["q_milli"] / a["q_milli"] - 1.0) <= 0.10 \
+        and coil_constants_ok(phases, rw.P0_COILS, (rw.COIL_REAL_L, rw.COIL_REAL_Q))
 
 
 CLOSE = {"OB-GATE-FRINGE": _fringe_closed, "OB-COIL-MESH": _coil_closed}

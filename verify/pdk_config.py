@@ -243,6 +243,8 @@ SELFTEST_PDK_NAMES: dict[str, str] = {
     "poly_res": "rhigh",
     "std_inv": "sg13cmos5l_inv_1",
     "std_dff": "sg13cmos5l_dfrbpq_1",
+    "std_and2": "sg13cmos5l_and2_1",
+    "std_buf": "sg13cmos5l_buf_1",
 }
 
 
